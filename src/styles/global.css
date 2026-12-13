@@ -1,5 +1,5 @@
-@import '@fontsource-variable/fraunces/opsz.css';
-@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
 @import '@fontsource-variable/instrument-sans/index.css';
 @import 'tailwindcss';
 
@@ -230,4 +230,45 @@
     opacity: 0;
     transform: translateY(28px);
   }
+}
+
+/* Sello de pasaporte (ruta y hero) */
+.stamp {
+  display: grid;
+  place-content: center;
+  width: 7.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--color-sunset);
+  outline: 1.5px dashed var(--color-sunset);
+  outline-offset: -10px;
+  color: var(--color-sunset-ink);
+  text-align: center;
+  gap: 0.15rem;
+  background: rgb(245 239 227 / 0.7);
+}
+.stamp span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding-inline: 0.6rem;
+}
+.stamp small {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.stamp.is-sm {
+  width: 4.75rem;
+  border-width: 2px;
+  outline-offset: -7px;
+}
+.stamp.is-sm span {
+  font-size: 0.72rem;
+}
+.stamp.is-sm small {
+  font-size: 0.5rem;
 }
