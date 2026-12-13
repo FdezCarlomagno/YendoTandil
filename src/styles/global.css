@@ -262,7 +262,7 @@
   text-transform: uppercase;
 }
 .stamp.is-sm {
-  width: 4.75rem;
+  width: 4rem;
   border-width: 2px;
   outline-offset: -7px;
 }
