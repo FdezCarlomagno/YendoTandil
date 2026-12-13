@@ -1,0 +1,58 @@
+---
+import Icon from '../ui/Icon.astro';
+---
+
+<section id="nosotros" data-stop="nosotros" class="section-y" aria-labelledby="nosotros-title" data-track-section="nosotros">
+  <div class="container-y grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
+    <!-- TODO-CONTENT: reemplazar por fotos reales de la familia Yendo! (con permiso) -->
+    <div class="relative mx-auto h-[26rem] w-full max-w-md sm:h-[30rem]" aria-hidden="true" data-reveal>
+      <figure class="polaroid absolute left-0 top-6 w-[62%] rotate-[-6deg]">
+        <div class="photo grid place-items-center bg-ink text-paper">
+          <Icon name="mate" size={56} class="text-sun" />
+        </div>
+        <figcaption>El mate viaja con nosotros</figcaption>
+      </figure>
+      <figure class="polaroid absolute bottom-0 right-0 w-[60%] rotate-[5deg]">
+        <div class="photo grid place-items-center bg-sunset text-paper">
+          <span class="font-display text-4xl font-semibold italic">Tandil</span>
+        </div>
+        <figcaption>Nuestra casa, nuestro punto de partida</figcaption>
+      </figure>
+    </div>
+
+    <div>
+      <p class="eyebrow text-sunset-ink" data-reveal>Quiénes somos</p>
+      <h2 id="nosotros-title" class="mt-4 text-h2" data-reveal>Somos una familia de Tandil que vive viajando.</h2>
+      <div class="mt-6 space-y-4 text-lead text-ink-soft" data-reveal>
+        <!-- TODO-CONTENT: revisar con Yendo! nombres y datos de la familia -->
+        <p>
+          Yendo! nació de algo simple: las ganas de que más gente viaje bien. Planificamos cada viaje como si fuera
+          nuestro, con la experiencia de haber recorrido muchos de esos destinos en familia.
+        </p>
+        <p>
+          Nos vas a ver en los videos, mate en mano, contando lo que aprendimos en cada aeropuerto. Y si algo sale
+          distinto a lo planeado, nos vas a tener del otro lado del teléfono.
+        </p>
+      </div>
+      <p class="mt-8 font-display text-2xl italic text-ink" data-reveal>“No vendemos viajes, vendemos experiencias.”</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .polaroid {
+    background: var(--color-paper-3);
+    padding: 0.75rem 0.75rem 0;
+    box-shadow: var(--shadow-lift);
+  }
+  .polaroid .photo {
+    aspect-ratio: 4 / 5;
+  }
+  .polaroid figcaption {
+    padding: 0.7rem 0.25rem 0.9rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-ink-soft);
+  }
+</style>

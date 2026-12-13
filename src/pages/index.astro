@@ -5,6 +5,14 @@ import Footer from '../components/Footer.astro';
 import FloatingActions from '../components/FloatingActions.astro';
 import Hero from '../components/hero/Hero.astro';
 import JourneyLayer from '../components/hero/JourneyLayer.astro';
+import Process from '../components/sections/Process.astro';
+import Services from '../components/sections/Services.astro';
+import Truths from '../components/sections/Truths.astro';
+import Calendar from '../components/sections/Calendar.astro';
+import Travelers from '../components/sections/Travelers.astro';
+import About from '../components/sections/About.astro';
+import Faq from '../components/sections/Faq.astro';
+import InstagramStrip from '../components/sections/InstagramStrip.astro';
 ---
 
 <Base>
@@ -12,9 +20,15 @@ import JourneyLayer from '../components/hero/JourneyLayer.astro';
   <main id="contenido" class="relative">
     <JourneyLayer />
     <Hero />
-    {['como-trabajamos','servicios','lo-que-no-te-cuentan','cuando-viajar','viajeros','nosotros','cotizar','preguntas'].map((id) => (
-      <section id={id} data-stop={id} class="container-y section-y min-h-[90vh]"><h2 class="text-h2">{id}</h2></section>
-    ))}
+    <Process />
+    <Services />
+    <Truths />
+    <Calendar />
+    <Travelers />
+    <About />
+    <section id="cotizar" data-stop="cotizar" class="container-y section-y min-h-[80vh]"><h2 class="text-h2">Cotizador</h2></section>
+    <Faq />
+    <InstagramStrip />
   </main>
   <Footer />
   <FloatingActions />
