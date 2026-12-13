@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE } from '../config/site';
 import { HERO_MODE } from '../config/experiments';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
   title?: string;
@@ -88,5 +89,9 @@ const ogUrl = new URL(ogImage, SITE.url).href;
       Saltar al contenido
     </a>
     <slot />
+    <CookieBanner />
+    <script>
+      import '../scripts/tracking';
+    </script>
   </body>
 </html>

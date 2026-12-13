@@ -1,0 +1,75 @@
+---
+/** Aviso de cookies liviano. Se muestra solo si la persona no eligió todavía. */
+---
+
+<div
+  data-consent
+  hidden
+  role="region"
+  aria-label="Preferencias de cookies"
+  class="consent fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[var(--z-banner)] mx-auto max-w-xl rounded-[var(--radius-card)] bg-ink p-5 text-paper shadow-[var(--shadow-lift)] sm:left-auto sm:right-5 sm:mx-0"
+>
+  <p class="text-[0.95rem] leading-relaxed">
+    Usamos cookies para entender cómo se usa el sitio y mejorarlo. Sin tu permiso medimos de forma anónima y no
+    guardamos nada en tu dispositivo. <a href="/privacidad" class="underline underline-offset-2">Más info</a>.
+  </p>
+  <div class="mt-4 flex gap-2">
+    <button type="button" class="btn btn-primary !min-h-11 flex-1 !px-4 text-[0.95rem]" data-consent-accept>Aceptar</button>
+    <button type="button" class="btn btn-ghost !min-h-11 flex-1 !px-4 text-[0.95rem]" data-consent-reject>Solo necesarias</button>
+  </div>
+</div>
+
+<style>
+  .consent {
+    transition:
+      opacity 0.35s,
+      transform 0.45s var(--ease-out-expo);
+  }
+  .consent.is-leaving {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+</style>
+
+<script>
+  import { getConsent, setConsent } from '../scripts/consent';
+  const el = document.querySelector<HTMLElement>('[data-consent]')!;
+  const root = document.documentElement;
+
+  const syncOffset = () =>
+    root.style.setProperty('--banner-offset', el.hidden || window.innerWidth >= 640 ? '0px' : `${el.offsetHeight + 12}px`);
+
+  function open() {
+    el.hidden = false;
+    el.classList.remove('is-leaving');
+    syncOffset();
+  }
+  function close(v: 'granted' | 'denied') {
+    setConsent(v);
+    if (v === 'granted') {
+      try {
+        const h = root.dataset.hero;
+        if (root.dataset.heroMode === 'ab' && h) localStorage.setItem('yendo_hero', h);
+      } catch {}
+    } else {
+      try {
+        localStorage.removeItem('yendo_hero');
+      } catch {}
+    }
+    el.classList.add('is-leaving');
+    setTimeout(() => {
+      el.hidden = true;
+      syncOffset();
+    }, 350);
+  }
+
+  el.querySelector('[data-consent-accept]')!.addEventListener('click', () => close('granted'));
+  el.querySelector('[data-consent-reject]')!.addEventListener('click', () => close('denied'));
+  document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-open-consent]')) open();
+  });
+  window.addEventListener('resize', syncOffset, { passive: true });
+
+  // Se muestra un poco después de cargar, para no competir con el hero.
+  if (!getConsent()) setTimeout(open, 2500);
+</script>
