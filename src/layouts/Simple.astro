@@ -1,0 +1,20 @@
+---
+/** Layout para páginas secundarias (gracias, privacidad, 404). */
+import Base from './Base.astro';
+import Logo from '../components/ui/Logo.astro';
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description, noindex } = Astro.props;
+---
+
+<Base title={title} description={description} noindex={noindex}>
+  <header class="container-y flex h-[var(--nav-h)] items-center">
+    <a href="/" aria-label="Yendo!, volver al inicio"><Logo /></a>
+  </header>
+  <main id="contenido" class="paper-grain min-h-[calc(100svh-var(--nav-h))]">
+    <slot />
+  </main>
+</Base>
