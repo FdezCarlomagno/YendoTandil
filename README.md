@@ -1,47 +1,66 @@
-# YendoTandil 🌄✈️
+# Yendo! · Viajes a medida desde Tandil
 
-Bienvenido a **Yendo**, la landing page de la agencia de viajes **YendoTandil**. Diseñada con React.js y estilizada con Tailwind CSS, esta página proporciona a los usuarios una experiencia visualmente atractiva y fácil de navegar para explorar sus próximos destinos.
+Sitio de [Yendo!](https://www.instagram.com/yendotandil/), agencia de diseño y planificación de viajes personalizados. Producción: https://yendotandil.vercel.app
 
-## 📝 Descripción
+Sitio estático en **Astro** (HTML ya generado, sin SPA), **Tailwind v4**, **GSAP + ScrollTrigger + Lenis** para el movimiento y **Three.js** solo en la variante del globo.
 
-**Yendo** fue creada para proporcionar a los clientes una experiencia informativa y envolvente desde el momento en que aterrizan en la página. Con un diseño responsive y minimalista, la página web utiliza efectos de animación sutiles para mejorar la experiencia del usuario sin distraerlo de la información principal.
+## Desarrollo
 
-### Características Principales
+```bash
+npm install
+cp .env.example .env   # opcional: claves de PostHog, Web3Forms y Turnstile
+npm run dev            # http://localhost:4321
+npm run build && npm run preview
+npm run check          # tipos y plantillas
+```
 
-- **Secciones informativas**: Proporciona detalles sobre los destinos, servicios y valores de la agencia.
-- **Animaciones suaves**: Implementadas para mejorar la experiencia del usuario sin sobrecargar el contenido.
-- **Diseño responsive**: Se adapta automáticamente a distintos tamaños de pantalla, desde móviles hasta pantallas grandes.
-- **Optimización de rendimiento**: Utiliza técnicas de carga perezosa y observación de intersecciones para cargar contenido solo cuando es necesario.
+Requiere Node 22.23 o superior.
 
-## 🚀 Tecnologías Utilizadas
+## Dónde se edita cada cosa
 
-**Frontend**
-- [React](https://reactjs.org/) - Biblioteca de JavaScript para la creación de interfaces de usuario
-- [Tailwind CSS](https://tailwindcss.com/) - Framework de CSS para un diseño moderno y responsivo
+| Qué | Archivo |
+|---|---|
+| Teléfono, redes, datos legales, textos SEO | `src/config/site.ts` |
+| Servicios y pasos de "Cómo trabajamos" | `src/content/services.ts` |
+| Calendario "12 meses, 12 destinos" | `src/content/calendar.ts` |
+| "Lo que nadie te cuenta" | `src/content/truths.ts` |
+| Testimonios, historias destacadas y reels | `src/content/travelers.ts` |
+| Preguntas frecuentes (también alimentan el schema FAQPage) | `src/content/faq.ts` |
+| Destinos de cada sección (sellos y globo) | `src/data/stops.ts` |
 
-**Librerías Adicionales**
-- [react-hot-toast](https://react-hot-toast.com/) - Notificaciones animadas y fáciles de personalizar
-- [react-intersection-observer](https://github.com/thebuilder/react-intersection-observer) - Manejo de carga diferida basado en el desplazamiento de la pantalla
-- [react-scroll](https://www.npmjs.com/package/react-scroll) - Suave desplazamiento entre secciones de la página
+Lo que falta confirmar con Yendo! está marcado con `TODO-CONTENT` (buscalo en el código).
 
-## 📦 Instalación
+## Hero: A/B test y killswitch
 
-Sigue estos pasos para clonar y ejecutar el proyecto en tu máquina local:
+`src/config/experiments.ts`:
 
-1. Clona el repositorio:
-    ```bash
-    git clone https://github.com/tu-usuario/yendo-tandil.git
-    ```
-2. Navega al directorio del proyecto:
-    ```bash
-    cd yendo-tandil
-    ```
-3. Instala las dependencias necesarias:
-    ```bash
-    npm install
-    ```
-4. Inicia la aplicación:
-    ```bash
-    npm start
-    ```
-5. Abre tu navegador y dirígete a `http://localhost:3000` para ver la landing page en acción.
+```ts
+export const HERO_MODE: 'route' | 'globe' | 'ab' = 'ab';
+```
+
+- `route`: ruta dibujada que recorre la página y estampa sellos (SVG + GSAP, casi sin peso extra).
+- `globe`: globo de puntos que gira hacia el destino de cada sección y queda como mini-mapa. Se pinta primero en Canvas 2D y Three.js (~130 KB gz) se carga recién con la primera interacción, y solo en dispositivos capaces.
+- `ab`: 50/50 por visitante. Cada evento de PostHog lleva `hero_variant`.
+
+Sin deploy: si el feature flag `hero-variant` de PostHog devuelve `route` o `globe`, esa variante queda fija desde la siguiente carga. Para QA: `/?hero=route` o `/?hero=globe`.
+
+## Métricas (PostHog)
+
+Se cargan diferidas y solo si existe `PUBLIC_POSTHOG_KEY`. Sin consentimiento miden en memoria (sin cookies, sin grabaciones); al aceptar el banner pasan a persistentes y se habilitan las grabaciones con los campos enmascarados.
+
+Eventos propios: `cta_clicked` (location, type), `whatsapp_opened`, `section_viewed`, `scroll_depth`, `hero_variant_exposed`, `quote_started`, `quote_step_completed`, `quote_validation_error`, `quote_prefilled`, `quote_abandoned`, `quote_submitted`, `thank_you_viewed`, `calendar_month_selected`, `faq_opened`, `testimonial_video_played`, `outbound_click`, `consent_updated`, `not_found_viewed`.
+
+Para medir en componentes nuevos alcanza con atributos: `data-track="cta_clicked" data-track-location="hero"`.
+
+## Cotizador
+
+Abre WhatsApp con el mensaje armado y, si hay `PUBLIC_WEB3FORMS_KEY`, manda una copia por mail. Antispam: honeypot y tiempo mínimo. Turnstile se activa al cargar `PUBLIC_TURNSTILE_SITE_KEY`, pero en Web3Forms requiere plan Pro.
+
+## Íconos, OG y globo
+
+- `node scripts/generate-icons.mjs`: regenera favicons, íconos PWA y `og.jpg` desde `assets-src/`. Volver a correrlo cuando llegue el logo oficial.
+- `node scripts/generate-land-mask.mjs`: regenera la máscara de continentes del globo (Natural Earth, dominio público).
+
+## Skills de agente
+
+En `.claude/skills/` (GSAP oficiales, Three.js y calidad web). Ver `.claude/skills/README.md`.

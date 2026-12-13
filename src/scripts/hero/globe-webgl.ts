@@ -203,10 +203,12 @@ export function createGlobe(canvas: HTMLCanvasElement, dots: Float32Array) {
     spinning = on;
   }
 
+  let frame = 0;
   function tick() {
     if (document.hidden) return;
-    if (spinning) {
-      rot.y += 0.0016;
+    // Giro en reposo a 30 fps: suficiente para algo tan lento y la mitad de trabajo.
+    if (spinning && ++frame % 2 === 0) {
+      rot.y += 0.0032;
       dirty = true;
     }
     if (!dirty) return;

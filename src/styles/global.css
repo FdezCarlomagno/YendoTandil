@@ -16,6 +16,8 @@
   --color-paper-3: #fffaf0;
   --color-sunset: #ff5a36; /* Atardecer: único color de acción */
   --color-sunset-ink: #c7381a; /* variante con contraste AA sobre papel para texto */
+  --color-cta: #d63c17; /* fondo de botones: texto blanco con contraste AA (4.65:1) */
+  --color-cta-hover: #bd3312;
   --color-sun: #ffc23f; /* Sol: sellos y destacados */
   --color-mate: #4f6b3a; /* Mate */
   --color-line: rgb(14 27 61 / 0.14);
@@ -165,12 +167,12 @@
     transform: scale(0.97);
   }
   .btn-primary {
-    background: var(--color-sunset);
+    background: var(--color-cta);
     color: #fff;
-    box-shadow: 0 10px 24px -12px rgb(255 90 54 / 0.9);
+    box-shadow: 0 10px 24px -12px rgb(214 60 23 / 0.85);
   }
   .btn-primary:hover {
-    background: #f04a25;
+    background: var(--color-cta-hover);
     transform: translateY(-2px);
   }
   .btn-ghost {
@@ -245,7 +247,7 @@
   color: var(--color-sunset-ink);
   text-align: center;
   gap: 0.15rem;
-  background: rgb(245 239 227 / 0.7);
+  background: var(--color-paper);
 }
 .stamp span {
   font-family: var(--font-display);

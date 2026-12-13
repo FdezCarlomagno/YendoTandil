@@ -29,8 +29,10 @@ document.querySelectorAll<HTMLElement>('[data-stop]').forEach((section) => {
   });
 });
 
-if (heroVariant === 'globe') {
-  import('./globe').then((m) => m.initGlobe());
-} else {
-  import('./route').then((m) => m.initRoute());
-}
+// La capa del viaje no hace falta para el primer pintado: arranca cuando el hilo principal se libera.
+const whenIdle = (cb: () => void) =>
+  'requestIdleCallback' in window ? (window as any).requestIdleCallback(cb, { timeout: 1200 }) : setTimeout(cb, 300);
+whenIdle(() => {
+  if (heroVariant === 'globe') import('./globe').then((m) => m.initGlobe());
+  else import('./route').then((m) => m.initRoute());
+});

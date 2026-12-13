@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE } from '../config/site';
 import { HERO_MODE } from '../config/experiments';
 import CookieBanner from '../components/CookieBanner.astro';
+import frauncesUrl from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -26,6 +27,7 @@ const ogUrl = new URL(ogImage, SITE.url).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta name="theme-color" content="#0E1B3D" />
@@ -69,7 +71,9 @@ const ogUrl = new URL(ogImage, SITE.url).href;
         var v = mode;
         if (mode === 'ab') {
           try {
-            var override = localStorage.getItem('yendo_hero_override');
+            // ?hero=route|globe fuerza una variante (útil para QA y para compartir).
+            var q = new URLSearchParams(location.search).get('hero');
+            var override = q === 'route' || q === 'globe' ? q : localStorage.getItem('yendo_hero_override');
             v = override || localStorage.getItem('yendo_hero') || sessionStorage.getItem('yendo_hero');
             if (v !== 'route' && v !== 'globe') {
               v = Math.random() < 0.5 ? 'route' : 'globe';

@@ -5,7 +5,7 @@ import { whatsappLink, DEFAULT_WA_MESSAGE } from '../config/site';
 
 <div
   data-floating
-  class="floating pointer-events-none fixed bottom-[calc(1rem+env(safe-area-inset-bottom)+var(--banner-offset,0px))] left-[calc(1rem+env(safe-area-inset-left))] z-[var(--z-float)] flex flex-col items-start gap-3"
+  class="floating pointer-events-none fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-[calc(1rem+env(safe-area-inset-left))] z-[var(--z-float)] flex flex-col items-start gap-3"
 >
   <button
     type="button"
@@ -23,7 +23,7 @@ import { whatsappLink, DEFAULT_WA_MESSAGE } from '../config/site';
     target="_blank"
     rel="noopener"
     data-wa-float
-    class="wa pointer-events-auto flex h-14 items-center gap-2.5 rounded-full bg-[#1f8f4e] pl-4 pr-4 font-semibold text-white shadow-[var(--shadow-lift)] hover:bg-[#1a7c43] sm:pr-5"
+    class="wa pointer-events-auto flex h-14 items-center gap-2.5 rounded-full bg-[#1a7f45] pl-4 pr-4 font-semibold text-white shadow-[var(--shadow-lift)] hover:bg-[#156b3a] sm:pr-5"
     aria-label="Escribinos por WhatsApp"
     data-track="cta_clicked"
     data-track-location="floating"
@@ -35,6 +35,11 @@ import { whatsappLink, DEFAULT_WA_MESSAGE } from '../config/site';
 </div>
 
 <style>
+  /* Sube por encima del banner de cookies con transform (no genera layout shift) */
+  .floating {
+    transform: translateY(calc(-1 * var(--banner-offset, 0px)));
+    transition: transform 0.45s var(--ease-out-expo);
+  }
   .floating > * {
     transition:
       opacity 0.35s,

@@ -62,7 +62,6 @@ if (!reducedMotion) {
 root.classList.add('motion-ready');
 
 // Recalcular cuando cargan fuentes e imágenes (cambian alturas).
-document.fonts?.ready.then(() => ScrollTrigger.refresh());
 window.addEventListener('load', () => ScrollTrigger.refresh());
 
 export { gsap, ScrollTrigger, lenis };

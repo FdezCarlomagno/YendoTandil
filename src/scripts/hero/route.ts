@@ -8,7 +8,6 @@
 import { gsap, ScrollTrigger, reducedMotion } from '../motion';
 import { STOPS } from '../../data/stops';
 
-const SAMPLES = 1400;
 
 interface Sample {
   len: number;
@@ -34,6 +33,7 @@ export function initRoute() {
   let stopLens: { id: string; len: number; el: HTMLElement; shown: boolean }[] = [];
   const shownIds = new Set<string>();
   let current = 0;
+  let mainDocTop = 0;
 
   const setPlaneX = gsap.quickSetter(plane, 'x', 'px');
   const setPlaneY = gsap.quickSetter(plane, 'y', 'px');
@@ -85,25 +85,39 @@ export function initRoute() {
     points.push({ x: last.x, y: Math.min(H - 40, last.y + window.innerHeight * 0.9) });
 
     // Curvas en S entre puntos: la y siempre crece, así la búsqueda por altura es directa.
+    // Curvas en S entre puntos: la y siempre crece, así la búsqueda por altura es directa.
+    // Se muestrean analíticamente (sin getPointAtLength, que es caro en caminos largos).
     let d = `M${points[0].x},${points[0].y}`;
+    samples = [{ len: 0, x: points[0].x, y: points[0].y, a: 90 }];
+    let acc = 0;
     for (let i = 1; i < points.length; i++) {
       const p0 = points[i - 1];
       const p1 = points[i];
       const dy = p1.y - p0.y;
-      d += ` C${p0.x},${p0.y + dy * 0.55} ${p1.x},${p1.y - dy * 0.55} ${p1.x},${p1.y}`;
+      const c1 = { x: p0.x, y: p0.y + dy * 0.55 };
+      const c2 = { x: p1.x, y: p1.y - dy * 0.55 };
+      d += ` C${c1.x},${c1.y} ${c2.x},${c2.y} ${p1.x},${p1.y}`;
+      const steps = Math.max(8, Math.ceil((Math.abs(dy) + Math.abs(p1.x - p0.x)) / 24));
+      let px = p0.x;
+      let py = p0.y;
+      for (let k = 1; k <= steps; k++) {
+        const t = k / steps;
+        const u = 1 - t;
+        const x = u * u * u * p0.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * p1.x;
+        const y = u * u * u * p0.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * p1.y;
+        acc += Math.hypot(x - px, y - py);
+        samples.push({ len: acc, x, y, a: (Math.atan2(y - py, x - px) * 180) / Math.PI });
+        px = x;
+        py = y;
+      }
     }
+    total = acc;
     base.setAttribute('d', d);
     trail.setAttribute('d', d);
-    total = trail.getTotalLength();
+    // pathLength hace que el trazo use nuestra medida, así coincide con el avión.
+    trail.setAttribute('pathLength', String(total));
     trail.style.strokeDasharray = `${total}`;
-
-    samples = [];
-    for (let i = 0; i <= SAMPLES; i++) {
-      const len = (total * i) / SAMPLES;
-      const p = trail.getPointAtLength(len);
-      const q = trail.getPointAtLength(Math.min(total, len + 4));
-      samples.push({ len, x: p.x, y: p.y, a: (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI });
-    }
+    mainDocTop = mainTop;
 
     // Sellos de cada parada.
     stopLens = stopPoints.map(({ idx, section }) => {
@@ -144,9 +158,15 @@ export function initRoute() {
   }
 
   function sampleAt(len: number) {
-    const i = Math.min(SAMPLES - 1, Math.max(0, Math.floor((len / total) * SAMPLES)));
-    const a = samples[i];
-    const b = samples[i + 1] ?? a;
+    let lo = 0;
+    let hi = samples.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (samples[mid].len < len) lo = mid;
+      else hi = mid;
+    }
+    const a = samples[lo];
+    const b = samples[hi];
     const t = (len - a.len) / (b.len - a.len || 1);
     return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, a: b.a };
   }
@@ -154,8 +174,7 @@ export function initRoute() {
   let lastDash = -1;
   function update(force = false) {
     if (!samples.length) return;
-    const mainTop = main!.getBoundingClientRect().top;
-    const targetY = -mainTop + window.innerHeight * 0.58;
+    const targetY = window.scrollY - mainDocTop + window.innerHeight * 0.58;
     const target = reducedMotion ? total : lengthAtY(targetY);
     if (!force && target === current) return;
     current = force ? target : current + (target - current) * 0.18;
@@ -185,13 +204,21 @@ export function initRoute() {
   if (!reducedMotion) gsap.ticker.add(() => update());
   else plane.hidden = true;
 
+  // Reconstruir solo si cambia el tamaño real de la página (el primer aviso del observer se ignora).
   let t: number | undefined;
+  let lastW = main.clientWidth;
+  let lastH = main.scrollHeight;
   const ro = new ResizeObserver(() => {
+    const w = main.clientWidth;
+    const h = main.scrollHeight;
+    if (Math.abs(w - lastW) < 2 && Math.abs(h - lastH) < 24) return;
+    lastW = w;
+    lastH = h;
     clearTimeout(t);
     t = window.setTimeout(() => {
       build();
       ScrollTrigger.refresh();
-    }, 180);
+    }, 200);
   });
   ro.observe(main);
 }

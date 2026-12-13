@@ -136,6 +136,16 @@ export function initGlobe() {
         api.showStop(s.code);
       }
     });
-  if ('requestIdleCallback' in window) (window as any).requestIdleCallback(load, { timeout: 2500 });
-  else setTimeout(load, 1200);
+  // Se sube a 3D con la primera interacción (o a los 6 s): el globo 2D ya está a la vista,
+  // así la carga de Three.js no compite con el arranque de la página.
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach((ev) => window.removeEventListener(ev, start));
+    if ('requestIdleCallback' in window) (window as any).requestIdleCallback(load, { timeout: 1500 });
+    else setTimeout(load, 200);
+  };
+  ['pointerdown', 'scroll', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, start, { passive: true, once: true }));
+  setTimeout(start, 6000);
 }
