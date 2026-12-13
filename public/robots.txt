@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yendotandil.vercel.app/sitemap-index.xml

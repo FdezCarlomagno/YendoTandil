@@ -14,5 +14,9 @@ export default defineConfig({
       i18n: { defaultLocale: 'es', locales: { es: 'es-AR' } },
     }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // three.js (variante globo) se carga diferido y pesa ~130 KB gz: es esperado.
+    build: { chunkSizeWarningLimit: 600 },
+  },
 });

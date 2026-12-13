@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { agencySchema, websiteSchema, faqSchema } from '../config/schema';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import FloatingActions from '../components/FloatingActions.astro';
@@ -16,7 +17,7 @@ import Faq from '../components/sections/Faq.astro';
 import InstagramStrip from '../components/sections/InstagramStrip.astro';
 ---
 
-<Base>
+<Base jsonLd={[agencySchema(), websiteSchema(), faqSchema()]}>
   <Navbar />
   <main id="contenido" class="relative">
     <JourneyLayer />
