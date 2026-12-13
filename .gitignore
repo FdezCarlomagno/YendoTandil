@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Astro
+.astro
+.env
+.env.*
+!.env.example
+.vercel
