@@ -1,0 +1,161 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import Icon from '../ui/Icon.astro';
+import { CALENDAR } from '../../content/calendar';
+const initial = 0;
+---
+
+<section id="cuando-viajar" data-stop="cuando-viajar" class="section-y bg-paper-2/70" aria-labelledby="calendar-title" data-track-section="cuando-viajar">
+  <div class="container-y">
+    <SectionHeader
+      id="calendar-title"
+      eyebrow="12 meses, 12 destinos"
+      title="¿Cuándo conviene viajar a cada lugar?"
+      lead="Elegí el mes en que podés escaparte y te mostramos un destino que en esa época está en su mejor momento."
+    />
+
+    <div class="mt-12" data-calendar>
+      <div
+        role="tablist"
+        aria-label="Meses del año"
+        class="-mx-[var(--gutter)] flex snap-x gap-2 overflow-x-auto px-[var(--gutter)] pb-3 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-12 lg:px-0"
+      >
+        {
+          CALENDAR.map((m, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`mes-${i}`}
+              aria-controls="mes-panel"
+              aria-selected={i === initial ? 'true' : 'false'}
+              tabindex={i === initial ? 0 : -1}
+              data-month={i}
+              class="month-tab shrink-0 snap-start rounded-full px-4 py-2.5 text-[0.95rem] font-semibold ring-1 ring-ink/15 transition-colors lg:px-0"
+            >
+              <span class="lg:hidden">{m.month}</span>
+              <span class="hidden lg:inline">{m.short}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div
+        id="mes-panel"
+        role="tabpanel"
+        aria-labelledby={`mes-${initial}`}
+        aria-live="polite"
+        class="relative mt-6 grid overflow-hidden rounded-[var(--radius-card)] bg-ink text-paper md:grid-cols-[1fr_1.2fr]"
+      >
+        <div class="relative flex min-h-56 flex-col justify-between overflow-hidden p-7 md:min-h-80 md:p-10">
+          <Icon name="calendar" size={28} class="text-sun" />
+          <p class="font-display text-[clamp(3.5rem,2rem+7vw,8rem)] leading-[0.9] font-[650] italic text-sun" data-cal-month>
+            {CALENDAR[initial].month}
+          </p>
+        </div>
+        <div class="flex flex-col justify-center gap-4 bg-ink-2 p-7 md:p-10">
+          <p class="text-sm font-semibold uppercase tracking-[0.14em] text-paper/60">Destino del mes</p>
+          <h3 class="font-display text-[clamp(1.8rem,1.3rem+2vw,3rem)] leading-[1.02]" data-cal-dest>{CALENDAR[initial].destination}</h3>
+          <p class="text-paper/80" data-cal-places>{CALENDAR[initial].places}</p>
+          <p class="text-paper" data-cal-why>{CALENDAR[initial].why}</p>
+          <div class="mt-2">
+            <a
+              href="#cotizar"
+              class="btn btn-primary"
+              data-cal-cta
+              data-track="cta_clicked"
+              data-track-location="calendario"
+              data-track-type="quote"
+            >
+              Quiero viajar en <span data-cal-cta-month>{CALENDAR[initial].month.toLowerCase()}</span>
+              <Icon name="arrow-right" size={20} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline type="application/json" id="calendar-data" set:html={JSON.stringify(CALENDAR)}></script>
+
+<style>
+  .month-tab[aria-selected='true'] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .month-tab[aria-selected='false']:hover {
+    background: rgb(14 27 61 / 0.06);
+  }
+</style>
+
+<script>
+  import { gsap, reducedMotion } from '../../scripts/motion';
+  import { track } from '../../scripts/analytics';
+
+  const data = JSON.parse(document.getElementById('calendar-data')!.textContent!) as {
+    month: string;
+    destination: string;
+    places: string;
+    why: string;
+  }[];
+  const root = document.querySelector<HTMLElement>('[data-calendar]')!;
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panel = root.querySelector<HTMLElement>('[role="tabpanel"]')!;
+  const $ = (s: string) => panel.querySelector<HTMLElement>(s)!;
+  let current = 0;
+
+  function select(i: number, user = false) {
+    current = i;
+    const m = data[i];
+    tabs.forEach((t, k) => {
+      t.setAttribute('aria-selected', String(k === i));
+      t.tabIndex = k === i ? 0 : -1;
+    });
+    panel.setAttribute('aria-labelledby', tabs[i].id);
+    const swap = () => {
+      $('[data-cal-month]').textContent = m.month;
+      $('[data-cal-dest]').textContent = m.destination;
+      $('[data-cal-places]').textContent = m.places;
+      $('[data-cal-why]').textContent = m.why;
+      $('[data-cal-cta-month]').textContent = m.month.toLowerCase();
+    };
+    if (reducedMotion || !user) swap();
+    else {
+      const els = panel.querySelectorAll('[data-cal-month],[data-cal-dest],[data-cal-places],[data-cal-why]');
+      gsap.to(els, {
+        opacity: 0,
+        y: -8,
+        duration: 0.18,
+        stagger: 0.03,
+        onComplete: () => {
+          swap();
+          gsap.fromTo(els, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05, ease: 'expo.out' });
+        },
+      });
+    }
+    if (user) {
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      track('calendar_month_selected', { month: m.month, destination: m.destination });
+    }
+  }
+
+  tabs.forEach((t, i) => t.addEventListener('click', () => select(i, true)));
+  root.querySelector('[role="tablist"]')!.addEventListener('keydown', (e) => {
+    const k = (e as KeyboardEvent).key;
+    const d = k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const n = (current + d + tabs.length) % tabs.length;
+    select(n, true);
+    tabs[n].focus();
+  });
+
+  // Arranca en el mes que viene (lo más útil para planificar).
+  select((new Date().getMonth() + 1) % 12);
+
+  // El CTA precarga el cotizador con el destino y el mes elegidos.
+  $('[data-cal-cta]').addEventListener('click', () => {
+    const m = data[current];
+    window.dispatchEvent(new CustomEvent('yendo:prefill', { detail: { destino: m.destination, cuando: m.month } }));
+  });
+</script>

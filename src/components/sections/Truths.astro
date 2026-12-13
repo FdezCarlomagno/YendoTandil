@@ -1,0 +1,48 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import Icon from '../ui/Icon.astro';
+import { TRUTHS } from '../../content/truths';
+---
+
+<section id="lo-que-no-te-cuentan" data-stop="lo-que-no-te-cuentan" class="section-y" aria-labelledby="truths-title" data-track-section="lo-que-no-te-cuentan">
+  <div class="container-y">
+    <SectionHeader
+      id="truths-title"
+      eyebrow="Lo que nadie te cuenta"
+      title='Te contamos lo que <span class="hand-underline italic">otros no te dicen</span>.'
+      lead="Un viaje soñado empieza con una decisión bien informada. Por eso te mostramos los detalles ocultos, los costos extra y lo que de verdad vale la pena."
+    />
+
+    <ol class="mt-14 divide-y divide-ink/12 border-y border-ink/12">
+      {
+        TRUTHS.map((t, i) => (
+          <li class="grid gap-4 py-9 md:grid-cols-[5rem_1fr_1.1fr_auto] md:items-start md:gap-8 md:py-12" data-reveal>
+            <span class="font-display text-[1.1rem] font-semibold text-sunset-ink tabular-nums">0{i + 1}</span>
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.12em] text-ink-soft">{t.kicker}</p>
+              <h3 class="mt-2 font-display text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] leading-[1.05]">{t.title}</h3>
+            </div>
+            <p class="text-ink-soft md:pt-7">{t.text}</p>
+            <a
+              href={t.reel}
+              target="_blank"
+              rel="noopener"
+              class="group inline-flex items-center gap-2 self-start rounded-full py-2 text-[0.95rem] font-semibold text-ink md:mt-6"
+              data-track="outbound_click"
+              data-track-target="instagram_reel"
+              data-track-label={t.kicker}
+            >
+              <span class="grid size-9 place-items-center rounded-full bg-ink text-paper transition-transform group-hover:scale-110">
+                <Icon name="play" size={14} />
+              </span>
+              <span>
+                Ver el reel
+                <span class="block text-xs font-normal text-ink-soft">{t.proof}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
