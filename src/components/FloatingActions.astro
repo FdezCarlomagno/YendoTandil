@@ -1,0 +1,102 @@
+---
+import Icon from './ui/Icon.astro';
+import { whatsappLink, DEFAULT_WA_MESSAGE } from '../config/site';
+---
+
+<div
+  data-floating
+  class="floating pointer-events-none fixed bottom-[calc(1rem+env(safe-area-inset-bottom)+var(--banner-offset,0px))] left-[calc(1rem+env(safe-area-inset-left))] z-[var(--z-float)] flex flex-col items-start gap-3"
+>
+  <button
+    type="button"
+    data-to-top
+    class="to-top pointer-events-auto grid size-12 place-items-center rounded-full bg-paper-3 text-ink shadow-[var(--shadow-card)] ring-1 ring-ink/10 hover:bg-white"
+    aria-label="Volver arriba"
+    tabindex="-1"
+    data-track="scroll_to_top_clicked"
+  >
+    <Icon name="arrow-up" size={22} />
+  </button>
+
+  <a
+    href={whatsappLink(DEFAULT_WA_MESSAGE)}
+    target="_blank"
+    rel="noopener"
+    data-wa-float
+    class="wa pointer-events-auto flex h-14 items-center gap-2.5 rounded-full bg-[#1f8f4e] pl-4 pr-4 font-semibold text-white shadow-[var(--shadow-lift)] hover:bg-[#1a7c43] sm:pr-5"
+    aria-label="Escribinos por WhatsApp"
+    data-track="cta_clicked"
+    data-track-location="floating"
+    data-track-type="whatsapp"
+  >
+    <Icon name="whatsapp" size={26} />
+    <span class="wa-label">Escribinos</span>
+  </a>
+</div>
+
+<style>
+  .floating > * {
+    transition:
+      opacity 0.35s,
+      transform 0.45s var(--ease-out-expo);
+  }
+  .to-top {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+    visibility: hidden;
+  }
+  .floating.show-top .to-top {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+  .floating.is-tucked > * {
+    opacity: 0;
+    transform: translateY(24px);
+    pointer-events: none;
+  }
+  @media (max-width: 639px) {
+    .floating:not(.show-label) .wa-label {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-floating]')!;
+  const toTop = root.querySelector<HTMLButtonElement>('[data-to-top]')!;
+
+  let ticking = false;
+  const onScroll = () => {
+    const show = window.scrollY > window.innerHeight * 1.5;
+    root.classList.toggle('show-top', show);
+    toTop.tabIndex = show ? 0 : -1;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+  onScroll();
+
+  toTop.addEventListener('click', () => {
+    const lenis = (window as any).__lenis;
+    if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+    else window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.getElementById('contenido')?.focus({ preventScroll: true });
+  });
+
+  // En mobile muestra la etiqueta "Escribinos" unos segundos al entrar.
+  root.classList.add('show-label');
+  setTimeout(() => root.classList.remove('show-label'), 4500);
+
+  // Se esconden mientras el cotizador está en pantalla, para no tapar sus botones.
+  const quote = document.getElementById('cotizar');
+  if (quote) {
+    new IntersectionObserver(([e]) => root.classList.toggle('is-tucked', e.isIntersecting), {
+      rootMargin: '-35% 0px -35% 0px',
+    }).observe(quote);
+  }
+</script>

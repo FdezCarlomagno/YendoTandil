@@ -1,0 +1,54 @@
+---
+/** Íconos propios en línea (sin librería). Trazo 1.75, se pintan con currentColor. */
+const paths = {
+  whatsapp:
+    '<path d="M4.5 19.5l1.1-3.9A8 8 0 1 1 8.6 18.4z" /><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.5 1.8 2.6 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.7c.2.1.3.3.3.5 0 .9-.7 1.7-1.7 1.8-.8.1-1.9-.1-3.5-1-1.9-1.1-3.1-2.9-3.4-3.6-.4-.9-.3-2.1.5-3z" fill="currentColor" stroke="none" />',
+  'arrow-up': '<path d="M12 19V5" /><path d="m5.5 11.5 6.5-6.5 6.5 6.5" />',
+  'arrow-right': '<path d="M5 12h14" /><path d="m12.5 5.5 6.5 6.5-6.5 6.5" />',
+  'arrow-left': '<path d="M19 12H5" /><path d="m11.5 5.5-6.5 6.5 6.5 6.5" />',
+  plane:
+    '<path d="M10.2 20.5 12 14l-5.2-.1-1.9 2.6H3.3l1.2-4.5-1.2-4.5h1.6l1.9 2.6 5.2-.1-1.8-6.5h1.9l3.9 6.5h4c1 0 1.9.8 1.9 2s-.9 2-1.9 2h-4l-3.9 6.5z" />',
+  instagram:
+    '<rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r=".6" fill="currentColor" />',
+  threads:
+    '<path d="M16.6 11.2c-.6-2.4-2.4-3.5-4.6-3.5-2.8 0-4.4 2-4.4 4.6 0 2.9 1.8 4.9 4.6 4.9 2.3 0 3.9-1.2 3.9-3 0-1.6-1.3-2.6-3.3-2.6-1.6 0-2.8.8-2.8 2 0 1.1.9 1.8 2.1 1.8 2.6 0 3.6-2.2 3.6-5.2" /><path d="M19.5 7.5C18 4.6 15.3 3 12 3c-5.3 0-8.5 3.6-8.5 9s3.2 9 8.5 9c3.6 0 6.4-1.8 7.7-4.6" />',
+  menu: '<path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h10" />',
+  close: '<path d="M6 6l12 12" /><path d="M18 6 6 18" />',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5" />',
+  play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />',
+  plus: '<path d="M12 5v14" /><path d="M5 12h14" />',
+  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.3" />',
+  mate:
+    '<path d="M7 9h10l-.6 7.5A4.5 4.5 0 0 1 12 21a4.5 4.5 0 0 1-4.4-4.5z" /><path d="M8.5 9c0-1.5 1.5-2.5 3.5-2.5s3.5 1 3.5 2.5" /><path d="M13.5 6.5 16 2.5" />',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" />',
+  shield: '<path d="M12 21s7-3 7-9V5.5L12 3 5 5.5V12c0 6 7 9 7 9z" /><path d="m9 12 2.2 2.2L15.5 10" />',
+} as const;
+
+export type IconName = keyof typeof paths;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+const { name, size = 22, class: className, label } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={paths[name]}
+/>
