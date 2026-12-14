@@ -13,6 +13,13 @@ gsap.registerPlugin(ScrollTrigger);
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
 
+/** Fin de una entrada: el CSS deja de aplicar el estado inicial y se borran los estilos inline de GSAP. */
+export function settle(targets: Element | Element[] | NodeListOf<Element>) {
+  const els = targets instanceof Element ? [targets] : [...targets];
+  els.forEach((el) => el.classList.add('is-in'));
+  gsap.set(els, { clearProps: 'opacity,transform' });
+}
+
 let lenis: Lenis | null = null;
 
 if (!reducedMotion) {
@@ -42,7 +49,7 @@ document.addEventListener('click', (e) => {
 
 /** Reveals */
 if (!reducedMotion) {
-  gsap.set('[data-reveal]', { opacity: 0, y: 28 });
+  // El estado inicial (opacity 0, y 28) lo pone el CSS; GSAP lo lee y anima hasta el final.
   ScrollTrigger.batch('[data-reveal]', {
     start: 'top 88%',
     once: true,
@@ -54,7 +61,7 @@ if (!reducedMotion) {
         ease: 'expo.out',
         stagger: 0.08,
         overwrite: true,
-        clearProps: 'transform',
+        onComplete: () => settle(els),
       }),
   });
 }

@@ -244,11 +244,28 @@
   }
 }
 
-/* Estados iniciales de animación: solo si hay JS y no se pidió reducir movimiento */
+/* Estados iniciales de animación: solo si hay JS y no se pidió reducir movimiento.
+   Los pinta el CSS desde el primer frame (sin parpadeo) y GSAP anima HACIA el estado final.
+   Al terminar, el JS agrega .is-in y borra sus estilos inline: el estado inicial deja de aplicar. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
+  .js [data-reveal]:not(.is-in) {
     opacity: 0;
     transform: translateY(28px);
+  }
+  .js [data-hero-title]:not(.is-in) {
+    transform: translateY(24px);
+  }
+  .js [data-hero-in]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .js [data-ticket]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(40px) rotate(4deg);
+  }
+  .js [data-hero-stamp]:not(.is-in) {
+    opacity: 0;
+    transform: scale(1.6) rotate(40deg);
   }
 }
 
