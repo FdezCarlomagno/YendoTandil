@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { agencySchema, websiteSchema, faqSchema } from '../config/schema';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import Hero from '../components/hero/Hero.astro';
+import JourneyLayer from '../components/hero/JourneyLayer.astro';
+import Process from '../components/sections/Process.astro';
+import Services from '../components/sections/Services.astro';
+import Truths from '../components/sections/Truths.astro';
+import Calendar from '../components/sections/Calendar.astro';
+import Travelers from '../components/sections/Travelers.astro';
+import About from '../components/sections/About.astro';
+import QuoteWizard from '../components/sections/QuoteWizard.astro';
+import Faq from '../components/sections/Faq.astro';
+import InstagramStrip from '../components/sections/InstagramStrip.astro';
+---
+
+<Base jsonLd={[agencySchema(), websiteSchema(), faqSchema()]}>
+  <Navbar />
+  <main id="contenido" class="relative">
+    <JourneyLayer />
+    <Hero />
+    <Process />
+    <Services />
+    <Truths />
+    <Calendar />
+    <Travelers />
+    <About />
+    <QuoteWizard />
+    <Faq />
+    <InstagramStrip />
+  </main>
+  <Footer />
+  <FloatingActions />
+  <script>
+    import '../scripts/motion';
+    import '../scripts/hero/index';
+  </script>
+</Base>

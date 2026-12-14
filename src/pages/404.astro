@@ -1,0 +1,25 @@
+---
+import Simple from '../layouts/Simple.astro';
+import Icon from '../components/ui/Icon.astro';
+---
+
+<Simple title="Página no encontrada" noindex>
+  <section class="container-y grid min-h-[75svh] place-items-center py-16 text-center">
+    <div class="max-w-xl">
+      <p class="font-display text-[clamp(5rem,3rem+10vw,10rem)] leading-none font-[650] text-sunset-ink">404</p>
+      <h1 class="mt-4 text-h2">Este destino no figura en el mapa.</h1>
+      <p class="mt-5 text-lead text-ink-soft">
+        Puede que el link esté mal escrito o que la página ya no exista. Pero tranqui: desde acá también se puede
+        llegar a cualquier parte.
+      </p>
+      <div class="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+        <a href="/" class="btn btn-primary"><Icon name="plane" size={20} /> Volver al inicio</a>
+        <a href="/#cotizar" class="btn btn-ghost">Diseñar mi viaje</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { track } from '../scripts/analytics';
+    track('not_found_viewed', { path: location.pathname, referrer: document.referrer || null });
+  </script>
+</Simple>

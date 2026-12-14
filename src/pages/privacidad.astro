@@ -1,0 +1,42 @@
+---
+import Simple from '../layouts/Simple.astro';
+import { SITE } from '../config/site';
+---
+
+<Simple title="Política de privacidad" description="Cómo usa Yendo! los datos que nos dejás en el sitio.">
+  <article class="container-y max-w-3xl py-14 md:py-20">
+    <h1 class="text-h2">Política de privacidad</h1>
+    <p class="mt-3 text-sm text-ink-soft">Última actualización: diciembre de 2026.</p>
+    <!-- TODO-CONTENT: revisar con un profesional y completar razón social, CUIT y domicilio. -->
+    <div class="prose-yendo mt-10 space-y-8">
+      <section>
+        <h2>Quiénes somos</h2>
+        <p>{SITE.legalName}, con domicilio en {SITE.address.locality}, provincia de {SITE.address.region}, Argentina. Contacto: WhatsApp {SITE.phoneDisplay}{SITE.email && <> o {SITE.email}</>}.</p>
+      </section>
+      <section>
+        <h2>Qué datos recopilamos</h2>
+        <p>Cuando completás el cotizador nos compartís tu nombre, tu WhatsApp y, si querés, tu email y los detalles del viaje que te imaginás. Los usamos solo para responderte y armar tu propuesta. No los vendemos ni los compartimos con terceros con fines comerciales.</p>
+      </section>
+      <section>
+        <h2>Métricas del sitio y cookies</h2>
+        <p>Usamos PostHog para entender cómo se usa el sitio (qué secciones se ven, dónde se traba la gente) y mejorarlo. Si no aceptás las cookies, medimos de forma anónima y sin guardar nada en tu dispositivo. Si las aceptás, guardamos un identificador para reconocer visitas repetidas y podemos grabar sesiones de navegación con todos los campos de texto ocultos. Podés cambiar tu elección cuando quieras desde «Preferencias de cookies» al pie de la página.</p>
+      </section>
+      <section>
+        <h2>Tus derechos</h2>
+        <p>Podés pedir acceso, rectificación o eliminación de tus datos escribiéndonos por WhatsApp. La Agencia de Acceso a la Información Pública, órgano de control de la Ley 25.326, atiende las denuncias y reclamos por incumplimiento de las normas de protección de datos personales.</p>
+      </section>
+    </div>
+  </article>
+</Simple>
+
+<style>
+  .prose-yendo h2 {
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
+  .prose-yendo p {
+    margin-top: 0.75rem;
+    color: var(--color-ink-soft);
+    max-width: 65ch;
+  }
+</style>

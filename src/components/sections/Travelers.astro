@@ -1,0 +1,118 @@
+---
+import SectionHeader from '../ui/SectionHeader.astro';
+import Icon from '../ui/Icon.astro';
+import { TESTIMONIALS, HIGHLIGHTS } from '../../content/travelers';
+import { SITE } from '../../config/site';
+---
+
+<section id="viajeros" data-stop="viajeros" class="section-y" aria-labelledby="viajeros-title" data-track-section="viajeros">
+  <div class="container-y">
+    <SectionHeader
+      id="viajeros-title"
+      eyebrow="Viajeros reales"
+      title="Ellos ya viajaron con nosotros."
+      lead="Cada año juntamos en una historia destacada las fotos que nos mandan nuestros viajeros desde el destino. Las ganas de volver a contarlo son nuestra mejor reseña."
+    />
+
+    {
+      TESTIMONIALS.length > 0 && (
+        <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {TESTIMONIALS.map((t) => (
+            <li class="flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-paper-3 ring-1 ring-ink/8" data-reveal>
+              {t.video && (
+                <button
+                  type="button"
+                  class="video-facade group relative aspect-[9/16] w-full overflow-hidden bg-ink"
+                  data-video={t.video}
+                  aria-label={`Ver el video de ${t.name}`}
+                >
+                  {t.poster && <img src={t.poster} alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />}
+                  <span class="absolute inset-0 grid place-items-center">
+                    <span class="grid size-16 place-items-center rounded-full bg-paper text-ink transition-transform group-hover:scale-110">
+                      <Icon name="play" size={24} />
+                    </span>
+                  </span>
+                </button>
+              )}
+              <blockquote class="flex flex-1 flex-col gap-4 p-6">
+                <p class="font-display text-xl leading-snug">“{t.quote}”</p>
+                <footer class="mt-auto text-sm text-ink-soft">
+                  <strong class="text-ink">{t.name}</strong> · {t.trip} {t.year}
+                </footer>
+              </blockquote>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="mt-12 rounded-[var(--radius-card)] bg-paper-3 p-6 ring-1 ring-ink/8 md:p-10" data-reveal>
+      <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+        <ul class="flex flex-wrap gap-5 md:gap-7">
+          {
+            HIGHLIGHTS.map((h) => (
+              <li>
+                <a
+                  href={h.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="group flex flex-col items-center gap-2 text-center"
+                  data-track="outbound_click"
+                  data-track-target="instagram_highlight"
+                  data-track-label={`${h.label} ${h.year}`}
+                >
+                  <span class="highlight grid size-20 place-items-center rounded-full p-[3px] transition-transform group-hover:scale-105 md:size-24">
+                    <span class="grid size-full place-items-center rounded-full border-[3px] border-paper-3 bg-ink text-center text-paper">
+                      <span class="font-display text-[0.7rem] leading-tight font-semibold uppercase tracking-wider md:text-[0.78rem]">
+                        {h.label}
+                        {h.year && <span class="block text-base text-sun md:text-lg">{h.year}</span>}
+                      </span>
+                    </span>
+                  </span>
+                  <span class="text-sm font-medium text-ink-soft">{h.label} {h.year}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href={SITE.social.instagram}
+          target="_blank"
+          rel="noopener"
+          class="btn btn-ghost shrink-0"
+          data-track="outbound_click"
+          data-track-target="instagram"
+        >
+          <Icon name="instagram" size={20} /> Ver las historias en Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .highlight {
+    background: conic-gradient(from 200deg, var(--color-sunset), var(--color-sun), var(--color-sunset));
+  }
+</style>
+
+<script>
+  import { track } from '../../scripts/analytics';
+  // Facade: el video se descarga recién cuando la persona toca play.
+  document.querySelectorAll<HTMLButtonElement>('.video-facade').forEach((btn) => {
+    btn.addEventListener(
+      'click',
+      () => {
+        const v = document.createElement('video');
+        v.src = btn.dataset.video!;
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.className = 'absolute inset-0 h-full w-full object-cover';
+        btn.replaceChildren(v);
+        track('testimonial_video_played', { video: btn.dataset.video });
+      },
+      { once: true },
+    );
+  });
+</script>

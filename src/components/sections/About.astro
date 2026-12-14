@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import mateCosta from '../../assets/nosotros/mate-costa.jpg';
+import venecia from '../../assets/nosotros/venecia.jpg';
+---
+
+<section id="nosotros" data-stop="nosotros" class="section-y" aria-labelledby="nosotros-title" data-track-section="nosotros">
+  <div class="container-y grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
+    <div class="relative mx-auto h-[26rem] w-full max-w-md sm:h-[30rem]" data-reveal data-polaroids>
+      <figure class="polaroid absolute left-0 top-6 w-[62%] rotate-[-6deg]" data-side="-1">
+        <Image
+          src={venecia}
+          alt="La familia Yendo! en un puente sobre un canal de Venecia"
+          widths={[320, 480, 640]}
+          sizes="(min-width: 640px) 17rem, 62vw"
+          class="photo aspect-[4/5]"
+        />
+        <figcaption>En Venecia</figcaption>
+      </figure>
+      <figure class="polaroid absolute bottom-0 right-0 w-[62%] rotate-[5deg]" data-side="1">
+        <Image
+          src={mateCosta}
+          alt="La familia Yendo! en la costa, con el mate y el termo"
+          widths={[320, 480, 640]}
+          sizes="(min-width: 640px) 17rem, 62vw"
+          class="photo aspect-[6/5]"
+        />
+        <figcaption>El mate viaja con nosotros</figcaption>
+      </figure>
+    </div>
+
+    <div>
+      <p class="eyebrow text-sunset-ink" data-reveal>Quiénes somos</p>
+      <h2 id="nosotros-title" class="mt-4 text-h2" data-reveal>Somos una familia de Tandil que vive viajando.</h2>
+      <div class="mt-6 space-y-4 text-lead text-ink-soft" data-reveal>
+        <!-- TODO-CONTENT: revisar con Yendo! nombres y datos de la familia -->
+        <p>
+          Yendo! nació de algo simple: las ganas de que más gente viaje bien. Planificamos cada viaje como si fuera
+          nuestro, con la experiencia de haber recorrido muchos de esos destinos en familia.
+        </p>
+        <p>
+          Nos vas a ver en los videos, mate en mano, contando lo que aprendimos en cada aeropuerto. Y si algo sale
+          distinto a lo planeado, nos vas a tener del otro lado del teléfono.
+        </p>
+      </div>
+      <p class="mt-8 font-display text-2xl italic text-ink" data-reveal>“No vendemos viajes, vendemos experiencias.”</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .polaroid {
+    cursor: pointer;
+    background: var(--color-paper-3);
+    padding: 0.75rem 0.75rem 0;
+    box-shadow: var(--shadow-lift);
+  }
+  .polaroid .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .polaroid figcaption {
+    padding: 0.7rem 0.25rem 0.9rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-ink-soft);
+  }
+</style>
+
+<script>
+  import { gsap, reducedMotion } from '../../scripts/motion';
+
+  // Las polaroids se barajan: la que tocás (o a la que le pasás el mouse) sale hacia su costado,
+  // pasa adelante y vuelve a su lugar.
+  const root = document.querySelector<HTMLElement>('[data-polaroids]');
+  if (root) {
+    const cards = [...root.querySelectorAll<HTMLElement>('.polaroid')];
+    let z = cards.length;
+    let front = cards[cards.length - 1];
+    cards.forEach((c, i) => (c.style.zIndex = String(i + 1)));
+
+    let busy = false; // mientras se barajan, ignoramos el resto (si no, el mouse las hace rebotar)
+    const bringFront = (card: HTMLElement) => {
+      if (card === front || busy) return;
+      front = card;
+      z += 1;
+      if (reducedMotion) {
+        card.style.zIndex = String(z);
+        return;
+      }
+      const side = Number(card.dataset.side) || 1;
+      busy = true;
+      gsap
+        .timeline({ onComplete: () => (busy = false) })
+        .to(card, { xPercent: side * 38, rotation: side * 4, scale: 0.97, duration: 0.28, ease: 'power2.out' })
+        .set(card, { zIndex: z })
+        .to(card, { xPercent: 0, rotation: 0, scale: 1, duration: 0.55, ease: 'back.out(1.5)' });
+    };
+
+    const hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    cards.forEach((card) => {
+      card.addEventListener('click', () => bringFront(card));
+      if (hover) card.addEventListener('pointerenter', () => bringFront(card));
+    });
+  }
+</script>

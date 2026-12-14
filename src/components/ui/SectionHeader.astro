@@ -1,0 +1,17 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  align?: 'left' | 'center';
+  tone?: 'ink' | 'paper';
+  id?: string;
+}
+const { eyebrow, title, lead, align = 'left', tone = 'ink', id } = Astro.props;
+---
+
+<header class:list={['max-w-3xl', align === 'center' && 'mx-auto text-center']} data-reveal>
+  <p class:list={['eyebrow', tone === 'ink' ? 'text-sunset-ink' : 'text-sun', align === 'center' && 'justify-center']}>{eyebrow}</p>
+  <h2 id={id} class="mt-4 text-h2" set:html={title} />
+  {lead && <p class:list={['mt-5 text-lead', tone === 'ink' ? 'text-ink-soft' : 'text-paper/75']}>{lead}</p>}
+</header>

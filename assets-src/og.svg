@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F5EFE3"/>
+  <path d="M-20 605C220 600 380 560 560 585s300 10 470-90 120-250 200-330" fill="none" stroke="#0E1B3D" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".55"/>
+  <circle cx="1040" cy="150" r="78" fill="none" stroke="#FF5A36" stroke-width="4"/>
+  <circle cx="1040" cy="150" r="66" fill="none" stroke="#FF5A36" stroke-width="1.5" stroke-dasharray="3 6"/>
+  <text x="1040" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#FF5A36" font-weight="700" letter-spacing="3">TANDIL</text>
+  <text x="1040" y="172" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#FF5A36" letter-spacing="2">→ EL MUNDO</text>
+  <!--LOGO-->
+  <text x="80" y="330" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#0E1B3D">Viajá con la verdad</text>
+  <text x="80" y="418" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#0E1B3D">en la valija.</text>
+  <text x="80" y="500" font-family="Arial, sans-serif" font-size="30" fill="#4A5577">Viajes a medida desde Tandil a cualquier parte del mundo.</text>
+  <rect x="80" y="540" width="250" height="6" rx="3" fill="#FF5A36"/>
+</svg>

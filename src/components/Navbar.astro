@@ -1,0 +1,160 @@
+---
+import Logo from './ui/Logo.astro';
+import Icon from './ui/Icon.astro';
+
+const links = [
+  { href: '#como-trabajamos', label: 'Cómo trabajamos' },
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#cuando-viajar', label: 'Cuándo viajar' },
+  { href: '#viajeros', label: 'Viajeros' },
+  { href: '#preguntas', label: 'Preguntas' },
+];
+---
+
+<header
+  data-nav
+  class="fixed inset-x-0 top-0 z-[var(--z-nav)] transition-[transform,background-color,box-shadow] duration-500 ease-[var(--ease-out-expo)]"
+>
+  <nav class="container-y flex h-[var(--nav-h)] items-center justify-between gap-4" aria-label="Principal">
+    <a href="/" class="rounded-full" aria-label="Yendo!, inicio" data-track="nav_logo_clicked">
+      <Logo />
+    </a>
+
+    <ul class="hidden items-center gap-1 lg:flex">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              class="rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-ink/80 transition-colors hover:bg-ink/5 hover:text-ink"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="#cotizar"
+        class="btn btn-primary !min-h-11 !px-4 text-[0.95rem] sm:!px-5"
+        data-track="cta_clicked"
+        data-track-location="nav"
+        data-track-type="quote"
+      >
+        Armá tu viaje
+      </a>
+      <button
+        type="button"
+        class="grid size-11 place-items-center rounded-full text-ink hover:bg-ink/5 lg:hidden"
+        popovertarget="menu-mobile"
+        aria-label="Abrir menú"
+      >
+        <Icon name="menu" size={24} />
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="menu-mobile"
+    popover
+    class="menu-sheet m-0 h-dvh max-h-none w-full max-w-none bg-ink p-0 text-paper lg:hidden"
+  >
+    <div class="container-y flex h-[var(--nav-h)] items-center justify-between">
+      <Logo tone="paper" />
+      <button
+        type="button"
+        class="grid size-11 place-items-center rounded-full hover:bg-white/10"
+        popovertarget="menu-mobile"
+        popovertargetaction="hide"
+        aria-label="Cerrar menú"
+      >
+        <Icon name="close" size={24} />
+      </button>
+    </div>
+    <ul class="container-y mt-6 flex flex-col">
+      {
+        links.map((l, i) => (
+          <li class="border-b border-white/10">
+            <a
+              href={l.href}
+              data-close-menu
+              class="flex items-baseline gap-4 py-4 font-display text-[2rem] leading-tight"
+            >
+              <span class="font-sans text-sm text-sun tabular-nums">0{i + 1}</span>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="container-y mt-10">
+      <a href="#cotizar" data-close-menu class="btn btn-primary w-full" data-track="cta_clicked" data-track-location="menu" data-track-type="quote">
+        Armá tu viaje <Icon name="arrow-right" size={20} />
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  [data-nav].is-scrolled {
+    background: rgb(245 239 227 / 0.94);
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    [data-nav].is-scrolled {
+      background: rgb(245 239 227 / 0.82);
+      backdrop-filter: saturate(1.4) blur(10px);
+    }
+  }
+  [data-nav].is-hidden {
+    transform: translateY(-100%);
+  }
+  .menu-sheet {
+    inset: 0;
+    border: 0;
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      overlay 0.3s allow-discrete,
+      display 0.3s allow-discrete;
+  }
+  .menu-sheet:popover-open {
+    opacity: 1;
+  }
+  @starting-style {
+    .menu-sheet:popover-open {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+  const menu = document.getElementById('menu-mobile') as HTMLElement & { hidePopover(): void };
+  let lastY = window.scrollY;
+  let ticking = false;
+
+  const update = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('is-scrolled', y > 24);
+    const goingDown = y > lastY;
+    nav.classList.toggle('is-hidden', goingDown && y > window.innerHeight * 0.6 && !nav.matches(':focus-within'));
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    },
+    { passive: true },
+  );
+  update();
+
+  menu.querySelectorAll('[data-close-menu]').forEach((a) => a.addEventListener('click', () => menu.hidePopover()));
+</script>

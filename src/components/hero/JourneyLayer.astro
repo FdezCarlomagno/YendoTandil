@@ -1,0 +1,73 @@
+---
+/**
+ * Capas que acompañan el scroll de toda la página.
+ * Solo se activa la de la variante asignada (ver src/config/experiments.ts).
+ */
+---
+
+<!-- Variante A: ruta. Va dentro de <main> (position: relative) y por DETRÁS del contenido:
+     las tarjetas con fondo la tapan y sobre el texto se ve tenue, como una ruta en un mapa. -->
+<div data-route-layer hidden class="pointer-events-none absolute inset-0 z-[var(--z-route)] overflow-hidden" aria-hidden="true">
+  <svg class="absolute left-0 top-0" fill="none">
+    <path data-route-base stroke="var(--color-ink)" stroke-opacity="0.2" stroke-width="1.6" stroke-dasharray="1 9" stroke-linecap="round"></path>
+    <path data-route-trail stroke="var(--color-sunset)" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round"></path>
+  </svg>
+  <div data-route-stamps></div>
+</div>
+<!-- El avión, en su capa y también por detrás del contenido: las tarjetas y secciones con fondo lo tapan al pasar. -->
+<div data-route-plane-layer hidden class="pointer-events-none absolute inset-0 z-[var(--z-route)] overflow-hidden" aria-hidden="true">
+  <div data-route-plane class="absolute left-0 top-0 size-0 origin-top-left will-change-transform">
+    <svg viewBox="0 0 24 24" width="34" height="34" class="route-plane-icon absolute drop-shadow-[0_6px_6px_rgb(14_27_61/0.25)]">
+      <path
+        d="M10.2 20.5 12 14l-5.2-.1-1.9 2.6H3.3l1.2-4.5-1.2-4.5h1.6l1.9 2.6 5.2-.1-1.8-6.5h1.9l3.9 6.5h4c1 0 1.9.8 1.9 2s-.9 2-1.9 2h-4l-3.9 6.5z"
+        fill="var(--color-ink)"></path>
+    </svg>
+  </div>
+</div>
+
+<!-- Variante B: globo. Fijo en pantalla: arranca en el hero y se acomoda como mini-mapa abajo a la derecha. -->
+<div data-globe-stage hidden class="globe-stage pointer-events-none fixed left-0 top-0 z-[44] origin-top-left" aria-hidden="true">
+  <div class="globe-ring absolute inset-0 rounded-full"></div>
+  <canvas data-globe-canvas class="absolute inset-0 h-full w-full rounded-full"></canvas>
+  <p data-globe-label class="globe-label absolute right-0 top-full mt-3 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-paper opacity-0">
+    Próxima parada · <span data-globe-city>Tandil</span>
+  </p>
+</div>
+
+<style>
+  .globe-ring {
+    box-shadow:
+      0 0 0 1px rgb(14 27 61 / 0.08),
+      0 30px 80px -30px rgb(14 27 61 / 0.45);
+    background: radial-gradient(circle at 35% 30%, #fffaf0 0%, #f2ead9 60%, #e6dcc6 100%);
+  }
+  .globe-label {
+    /* Alineado al borde derecho del globo: crece hacia la izquierda y nunca se sale de la pantalla */
+    transform-origin: top right;
+  }
+  /* El canvas 3D se puede girar arrastrando (el resto de la capa no captura el mouse) */
+  .globe-stage :global(canvas.is-draggable) {
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .globe-stage :global(canvas.is-dragging) {
+    cursor: grabbing;
+  }
+</style>
+
+<style is:global>
+  /* El centro del ícono (12,12) cae justo sobre el punto de la ruta */
+  .route-plane-icon {
+    left: -17px;
+    top: -17px;
+  }
+  @media (max-width: 767px) {
+    .route-plane-icon {
+      width: 24px;
+      height: 24px;
+      left: -12px;
+      top: -12px;
+    }
+  }
+</style>

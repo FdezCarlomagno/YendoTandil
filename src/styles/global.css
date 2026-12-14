@@ -1,0 +1,314 @@
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/instrument-sans/index.css';
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Tokens de diseño Yendo!
+   Paleta tomada del logo (círculo azul) y del mundo papel/pasaporte.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #0e1b3d; /* Azul Yendo */
+  --color-ink-2: #1c2b55;
+  --color-ink-soft: #4a5577;
+  --color-paper: #f5efe3; /* Papel */
+  --color-paper-2: #ebe2cf;
+  --color-paper-3: #fffaf0;
+  --color-sunset: #ff5a36; /* Atardecer: único color de acción */
+  --color-sunset-ink: #c7381a; /* variante con contraste AA sobre papel para texto */
+  --color-cta: #d63c17; /* fondo de botones: texto blanco con contraste AA (4.65:1) */
+  --color-cta-hover: #bd3312;
+  --color-sun: #ffc23f; /* Sol: sellos y destacados */
+  --color-mate: #4f6b3a; /* Mate */
+  --color-line: rgb(14 27 61 / 0.14);
+
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-display: clamp(2.75rem, 1.6rem + 5.6vw, 6.5rem);
+  --text-display--line-height: 0.95;
+  --text-h2: clamp(2rem, 1.35rem + 3vw, 4rem);
+  --text-h2--line-height: 1;
+  --text-h3: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  --text-h3--line-height: 1.15;
+  --text-lead: clamp(1.075rem, 1rem + 0.35vw, 1.3rem);
+  --text-lead--line-height: 1.55;
+
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 0 rgb(14 27 61 / 0.06), 0 12px 32px -16px rgb(14 27 61 / 0.28);
+  --shadow-lift: 0 1px 0 rgb(14 27 61 / 0.08), 0 24px 48px -20px rgb(14 27 61 / 0.4);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --nav-h: 4.25rem;
+  --gutter: clamp(1.125rem, 0.6rem + 2.6vw, 3rem);
+  --section-y: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --z-route: 1;
+  --z-content: 2;
+  --z-nav: 40;
+  --z-float: 45;
+  --z-banner: 50;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.lenis) {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sunset);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .container-y {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section-y {
+    padding-block: var(--section-y);
+    position: relative;
+    z-index: var(--z-content);
+  }
+
+  /* Rótulo chico tipo etiqueta de equipaje */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.1;
+    transition:
+      transform 0.35s var(--ease-out-expo),
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.35s var(--ease-out-expo);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--color-cta);
+    color: #fff;
+    box-shadow: 0 10px 24px -12px rgb(214 60 23 / 0.85);
+  }
+  .btn-primary:hover {
+    background: var(--color-cta-hover);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: currentColor;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .btn-ghost:hover {
+    background: rgb(14 27 61 / 0.06);
+  }
+  .on-ink .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+
+  /* Textura de papel muy sutil, sin imágenes */
+  .paper-grain {
+    background-image:
+      radial-gradient(rgb(14 27 61 / 0.035) 1px, transparent 1px),
+      radial-gradient(rgb(14 27 61 / 0.025) 1px, transparent 1px);
+    background-size:
+      22px 22px,
+      13px 13px;
+    background-position:
+      0 0,
+      7px 9px;
+  }
+
+  /* Borde perforado de ticket */
+  /* Línea de corte de pasaje: perforaciones finas + muescas en los bordes de la tarjeta.
+     --notch: color del fondo que rodea la tarjeta (para "morder" los bordes). */
+  .perforated {
+    --notch: var(--color-paper);
+    position: relative;
+    height: 1.75rem;
+    color: rgb(14 27 61 / 0.28);
+    background:
+      radial-gradient(circle at 0 50%, var(--notch) 0.8rem, transparent 0.83rem),
+      radial-gradient(circle at 100% 50%, var(--notch) 0.8rem, transparent 0.83rem);
+  }
+  .perforated::before {
+    content: '';
+    position: absolute;
+    inset: 50% 1.35rem auto;
+    height: 4px;
+    translate: 0 -50%;
+    background: radial-gradient(circle, currentColor 1.6px, transparent 2px) 0 50% / 9px 4px repeat-x;
+  }
+  /* Borde de talón (arriba del footer): semicírculos mordidos */
+  .ticket-edge {
+    height: 0.6rem;
+    background: radial-gradient(circle at 50% 0, var(--color-paper) 0.5rem, transparent 0.53rem) 0 0 / 1.3rem 0.6rem repeat-x;
+  }
+
+  .hand-underline {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8.5c40-5 90-7.5 196-3' fill='none' stroke='%23FF5A36' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 0.32em;
+    background-position: 0 96%;
+    padding-bottom: 0.08em;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Estados iniciales de animación: solo si hay JS y no se pidió reducir movimiento.
+   Los pinta el CSS desde el primer frame (sin parpadeo) y GSAP anima HACIA el estado final.
+   Al terminar, el JS agrega .is-in y borra sus estilos inline: el estado inicial deja de aplicar. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .js [data-hero-title]:not(.is-in) {
+    transform: translateY(24px);
+  }
+  .js [data-hero-in]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .js [data-ticket]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(40px) rotate(4deg);
+  }
+  .js [data-hero-stamp]:not(.is-in) {
+    opacity: 0;
+    transform: scale(1.6) rotate(40deg);
+  }
+}
+
+/* Sello de pasaporte (ruta y hero) */
+.stamp {
+  display: grid;
+  place-content: center;
+  width: 7.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--color-sunset);
+  outline: 1.5px dashed var(--color-sunset);
+  outline-offset: -10px;
+  color: var(--color-sunset-ink);
+  text-align: center;
+  gap: 0.15rem;
+  background: var(--color-paper);
+  container-type: inline-size;
+}
+/* --chars = largo de la palabra más larga (lo pone el JS). La letra se achica para que
+   palabras como FLORENCIA entren dentro del círculo punteado (~80% del diámetro a la altura del texto). */
+.stamp span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: min(1.2rem, calc(80cqi / (var(--chars, 6) * 0.72)));
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding-inline: 0.6rem;
+}
+.stamp small {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.stamp.is-sm {
+  width: 4rem;
+  border-width: 2px;
+  outline-offset: -7px;
+}
+.stamp.is-sm span {
+  font-size: min(0.72rem, calc(80cqi / (var(--chars, 6) * 0.72)));
+}
+.stamp.is-sm small {
+  font-size: 0.5rem;
+}

@@ -1,0 +1,17 @@
+---
+/** Logo de Yendo! (vectorizado desde assets-src/yendo-logo.jpg; se regenera con scripts/generate-icons.mjs). */
+interface Props {
+  class?: string;
+  tone?: 'ink' | 'paper';
+}
+const { class: className = '', tone = 'ink' } = Astro.props;
+---
+
+<img
+  src={tone === 'ink' ? '/logo.svg' : '/logo-white.svg'}
+  alt="Yendo!"
+  width="100"
+  height="40"
+  decoding="async"
+  class:list={['block h-10 w-auto', className]}
+/>
