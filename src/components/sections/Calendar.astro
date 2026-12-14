@@ -46,9 +46,9 @@ const initial = 0;
         aria-live="polite"
         class="relative mt-6 grid overflow-hidden rounded-[var(--radius-card)] bg-ink text-paper md:grid-cols-[1fr_1.2fr]"
       >
-        <div class="relative flex min-h-56 flex-col justify-between overflow-hidden p-7 md:min-h-80 md:p-10">
+        <div class="month-box relative flex min-h-56 flex-col justify-between overflow-hidden p-7 md:min-h-80 md:p-10">
           <Icon name="calendar" size={28} class="text-sun" />
-          <p class="font-display text-[clamp(3.5rem,2rem+7vw,8rem)] leading-[0.9] font-[650] italic text-sun" data-cal-month>
+          <p class="month-name font-display leading-[0.9] font-[650] italic text-sun" data-cal-month>
             {CALENDAR[initial].month}
           </p>
         </div>
@@ -79,6 +79,15 @@ const initial = 0;
 <script is:inline type="application/json" id="calendar-data" set:html={JSON.stringify(CALENDAR)}></script>
 
 <style>
+  /* El nombre del mes escala con el ancho de su columna: "Septiembre" (el más largo) entra siempre. */
+  .month-box {
+    container-type: inline-size;
+  }
+  .month-name {
+    /* "Septiembre" mide ~5,5em; 100cqi es el ancho libre de la columna (sin padding) */
+    font-size: min(clamp(3.5rem, 2rem + 7vw, 8rem), calc(100cqi / 5.7));
+    padding-right: 0.08em; /* la itálica se sale un poco por la derecha */
+  }
   .month-tab[aria-selected='true'] {
     background: var(--color-ink);
     color: var(--color-paper);
