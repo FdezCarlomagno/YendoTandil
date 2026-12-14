@@ -21,11 +21,13 @@ export function initRoute() {
   const layer = document.querySelector<HTMLElement>('[data-route-layer]');
   if (!main || !layer) return;
   layer.hidden = false;
+  const planeLayer = document.querySelector<HTMLElement>('[data-route-plane-layer]');
+  if (planeLayer) planeLayer.hidden = false;
 
   const svg = layer.querySelector<SVGSVGElement>('svg')!;
   const base = svg.querySelector<SVGPathElement>('[data-route-base]')!;
   const trail = svg.querySelector<SVGPathElement>('[data-route-trail]')!;
-  const plane = layer.querySelector<HTMLElement>('[data-route-plane]')!;
+  const plane = document.querySelector<HTMLElement>('[data-route-plane]')!;
   const stampsRoot = layer.querySelector<HTMLElement>('[data-route-stamps]')!;
 
   let samples: Sample[] = [];
@@ -49,12 +51,13 @@ export function initRoute() {
 
     const mainTop = main!.getBoundingClientRect().top + window.scrollY;
     const sections = [...main!.querySelectorAll<HTMLElement>('[data-stop]')];
-    // La línea baja pegada al borde (en el margen, fuera del texto) y solo cruza de lado
-    // en el espacio vacío entre secciones.
+    // Zigzag de vuelo real: cruza la página de un lado al otro en cada sección, por detrás
+    // del contenido. Los giros caen en el espacio libre de arriba de cada sección.
     const margin = Math.max(0, (W - 82 * 16) / 2);
     const probe = main!.querySelector<HTMLElement>('.container-y');
     const gutter = (probe && parseFloat(getComputedStyle(probe).paddingLeft)) || (mobile ? 18 : 48);
-    const edgeL = margin + Math.max(8, gutter * 0.42);
+    const inner = W - margin * 2 - gutter * 2;
+    const edgeL = margin + gutter + inner * (mobile ? 0.04 : 0.06);
     const edgeR = W - edgeL;
     const docTop = (el: HTMLElement) => el.getBoundingClientRect().top + window.scrollY - mainTop;
 
@@ -74,17 +77,15 @@ export function initRoute() {
     const rest = sections.slice(1);
     rest.forEach((section, i) => {
       const cs = getComputedStyle(section);
-      const top = docTop(section);
-      const bottom = top + section.offsetHeight;
       const side = i % 2 === 0 ? edgeL : edgeR;
-      points.push({ x: side, y: top + parseFloat(cs.paddingTop) * 0.5 });
+      points.push({ x: side, y: docTop(section) + parseFloat(cs.paddingTop) * 0.5 });
       stopPoints.push({ idx: points.length - 1, section });
-      if (i < rest.length - 1) points.push({ x: side, y: bottom - parseFloat(cs.paddingBottom) * 0.5 });
     });
     const last = points[points.length - 1];
-    points.push({ x: last.x, y: Math.min(H - 40, last.y + window.innerHeight * 0.9) });
+    const lastSection = rest[rest.length - 1];
+    const endY = lastSection ? docTop(lastSection) + lastSection.offsetHeight - 40 : H - 40;
+    points.push({ x: last.x === edgeL ? edgeR : edgeL, y: Math.min(H - 40, Math.max(last.y + 200, endY)) });
 
-    // Curvas en S entre puntos: la y siempre crece, así la búsqueda por altura es directa.
     // Curvas en S entre puntos: la y siempre crece, así la búsqueda por altura es directa.
     // Se muestrean analíticamente (sin getPointAtLength, que es caro en caminos largos).
     let d = `M${points[0].x},${points[0].y}`;

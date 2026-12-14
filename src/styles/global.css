@@ -201,11 +201,29 @@
   }
 
   /* Borde perforado de ticket */
+  /* Línea de corte de pasaje: perforaciones finas + muescas en los bordes de la tarjeta.
+     --notch: color del fondo que rodea la tarjeta (para "morder" los bordes). */
   .perforated {
-    background-image: radial-gradient(circle at 50% 50%, var(--color-paper) 0.42rem, transparent 0.45rem);
-    background-size: 1.4rem 1rem;
-    background-repeat: repeat-x;
-    height: 1rem;
+    --notch: var(--color-paper);
+    position: relative;
+    height: 1.75rem;
+    color: rgb(14 27 61 / 0.28);
+    background:
+      radial-gradient(circle at 0 50%, var(--notch) 0.8rem, transparent 0.83rem),
+      radial-gradient(circle at 100% 50%, var(--notch) 0.8rem, transparent 0.83rem);
+  }
+  .perforated::before {
+    content: '';
+    position: absolute;
+    inset: 50% 1.35rem auto;
+    height: 4px;
+    translate: 0 -50%;
+    background: radial-gradient(circle, currentColor 1.6px, transparent 2px) 0 50% / 9px 4px repeat-x;
+  }
+  /* Borde de talón (arriba del footer): semicírculos mordidos */
+  .ticket-edge {
+    height: 0.6rem;
+    background: radial-gradient(circle at 50% 0, var(--color-paper) 0.5rem, transparent 0.53rem) 0 0 / 1.3rem 0.6rem repeat-x;
   }
 
   .hand-underline {
