@@ -7,6 +7,7 @@
  *   ni movimiento reducido). Si no, queda el globo 2D y se redibuja al cambiar de parada.
  */
 import { gsap, reducedMotion } from '../motion';
+import { track } from '../analytics';
 import { STOPS } from '../../data/stops';
 import { landDots, drawStaticGlobe } from './globe-dots';
 
@@ -120,6 +121,39 @@ export function initGlobe() {
     }
   });
 
+  /** Girar el globo arrastrando. Con touch solo en horizontal (touch-action: pan-y), así se sigue
+   *  pudiendo scrollear la página en vertical por encima del globo. */
+  function enableDrag(el: HTMLCanvasElement) {
+    el.classList.add('is-draggable');
+    let last: { x: number; y: number } | null = null;
+    let moved = false;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !api) return;
+      last = { x: e.clientX, y: e.clientY };
+      moved = false;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('is-dragging');
+      api.grab();
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!last || !api) return;
+      // Radianes por píxel según el tamaño en pantalla (el globo acoplado es más chico)
+      const k = Math.PI / el.getBoundingClientRect().width;
+      api.dragBy((e.clientX - last.x) * k, e.pointerType === 'touch' ? 0 : (e.clientY - last.y) * k);
+      last = { x: e.clientX, y: e.clientY };
+      moved = true;
+    });
+    const end = () => {
+      if (!last || !api) return;
+      last = null;
+      el.classList.remove('is-dragging');
+      api.release();
+      if (moved) track('globe_dragged', { stop: current });
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+
   // 2) Three.js diferido, solo si el dispositivo lo banca
   if (!capable()) return;
   const load = () =>
@@ -129,6 +163,7 @@ export function initGlobe() {
       canvas.replaceWith(fresh);
       api = createGlobe(fresh, dots);
       api.setSize(size);
+      enableDrag(fresh);
       api.setSpin(dockedP !== 1);
       const s = STOPS.find((x) => x.id === current);
       if (s && current !== 'inicio') {

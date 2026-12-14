@@ -203,11 +203,39 @@ export function createGlobe(canvas: HTMLCanvasElement, dots: Float32Array) {
     spinning = on;
   }
 
+  // --- Arrastre con el mouse / dedo, con inercia al soltar ---
+  const clampX = gsap.utils.clamp(-0.9, 0.9);
+  const clampV = gsap.utils.clamp(-0.05, 0.05); // tope de inercia: un tirón brusco no lo revolea
+  let dragging = false;
+  let vel = { x: 0, y: 0 };
+  function grab() {
+    gsap.killTweensOf(rot);
+    dragging = true;
+    vel = { x: 0, y: 0 };
+  }
+  /** dx, dy en radianes */
+  function dragBy(dx: number, dy: number) {
+    rot.y += dx;
+    rot.x = clampX(rot.x + dy);
+    vel = { x: clampV(dy), y: clampV(dx) };
+    dirty = true;
+  }
+  function release() {
+    dragging = false;
+    gsap.to(rot, {
+      y: rot.y + vel.y * 14,
+      x: clampX(rot.x + vel.x * 14),
+      duration: 1.4,
+      ease: 'power3.out',
+      onUpdate: () => (dirty = true),
+    });
+  }
+
   let frame = 0;
   function tick() {
     if (document.hidden) return;
     // Giro en reposo a 30 fps: suficiente para algo tan lento y la mitad de trabajo.
-    if (spinning && ++frame % 2 === 0) {
+    if (spinning && !dragging && ++frame % 2 === 0) {
       rot.y += 0.0032;
       dirty = true;
     }
@@ -222,5 +250,5 @@ export function createGlobe(canvas: HTMLCanvasElement, dots: Float32Array) {
   rot.y = -(-59.13 + 18) * DEG;
   rot.x = -14 * DEG;
 
-  return { setSize, lookAt, showStop, setSpin };
+  return { setSize, lookAt, showStop, setSpin, grab, dragBy, release };
 }

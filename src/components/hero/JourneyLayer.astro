@@ -44,6 +44,15 @@
   .globe-label {
     transform-origin: top center;
   }
+  /* El canvas 3D se puede girar arrastrando (el resto de la capa no captura el mouse) */
+  .globe-stage :global(canvas.is-draggable) {
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .globe-stage :global(canvas.is-dragging) {
+    cursor: grabbing;
+  }
 </style>
 
 <style is:global>
