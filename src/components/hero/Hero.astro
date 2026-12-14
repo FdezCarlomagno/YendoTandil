@@ -72,6 +72,7 @@ import { SITE, whatsappLink, DEFAULT_WA_MESSAGE } from '../../config/site';
           <div><dt class="text-[0.7rem] uppercase tracking-[0.16em] text-ink-soft">Clase</dt><dd class="font-semibold">A tu medida</dd></div>
         </dl>
         <div class="perforated" aria-hidden="true"></div>
+        <span data-ticket-glare class="ticket-glare pointer-events-none absolute inset-0 rounded-[var(--radius-card)] opacity-0" aria-hidden="true"></span>
         <div class="flex items-center justify-between px-6 py-4">
           <svg viewBox="0 0 160 28" class="h-7 w-40 text-ink" aria-hidden="true">
             {Array.from({ length: 40 }).map((_, i) => (
@@ -93,6 +94,11 @@ import { SITE, whatsappLink, DEFAULT_WA_MESSAGE } from '../../config/site';
 </section>
 
 <style>
+  /* Brillo que sigue al mouse en el tilt del ticket (ver scripts/hero/tilt.ts) */
+  .ticket-glare {
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.35), transparent 55%);
+    mix-blend-mode: soft-light;
+  }
   :global(html[data-hero='route']) [data-variant='globe'],
   :global(html[data-hero='globe']) [data-variant='route'] {
     display: none;

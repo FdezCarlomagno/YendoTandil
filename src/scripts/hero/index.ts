@@ -22,6 +22,8 @@ if (!reducedMotion) {
       { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2)', onComplete: done('[data-hero-stamp]') },
       0.75,
     );
+  // El tilt 3D del ticket arranca cuando terminó la entrada (si no, las dos animaciones se pisan).
+  if (heroVariant === 'route') tl.eventCallback('onComplete', () => import('./tilt').then((m) => m.initTicketTilt()));
 }
 
 // Parada activa según la sección en pantalla: la usan la ruta y el globo.
