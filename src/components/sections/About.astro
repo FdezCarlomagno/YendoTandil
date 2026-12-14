@@ -5,14 +5,14 @@ import Icon from '../ui/Icon.astro';
 <section id="nosotros" data-stop="nosotros" class="section-y" aria-labelledby="nosotros-title" data-track-section="nosotros">
   <div class="container-y grid items-center gap-14 lg:grid-cols-[1fr_1.1fr]">
     <!-- TODO-CONTENT: reemplazar por fotos reales de la familia Yendo! (con permiso) -->
-    <div class="relative mx-auto h-[26rem] w-full max-w-md sm:h-[30rem]" aria-hidden="true" data-reveal>
-      <figure class="polaroid absolute left-0 top-6 w-[62%] rotate-[-6deg]">
+    <div class="relative mx-auto h-[26rem] w-full max-w-md sm:h-[30rem]" aria-hidden="true" data-reveal data-polaroids>
+      <figure class="polaroid absolute left-0 top-6 w-[62%] rotate-[-6deg]" data-side="-1">
         <div class="photo grid place-items-center bg-ink text-paper">
           <Icon name="mate" size={56} class="text-sun" />
         </div>
         <figcaption>El mate viaja con nosotros</figcaption>
       </figure>
-      <figure class="polaroid absolute bottom-0 right-0 w-[60%] rotate-[5deg]">
+      <figure class="polaroid absolute bottom-0 right-0 w-[60%] rotate-[5deg]" data-side="1">
         <div class="photo grid place-items-center bg-sunset text-paper">
           <span class="font-display text-4xl font-semibold italic">Tandil</span>
         </div>
@@ -41,6 +41,7 @@ import Icon from '../ui/Icon.astro';
 
 <style>
   .polaroid {
+    cursor: pointer;
     background: var(--color-paper-3);
     padding: 0.75rem 0.75rem 0;
     box-shadow: var(--shadow-lift);
@@ -56,3 +57,41 @@ import Icon from '../ui/Icon.astro';
     color: var(--color-ink-soft);
   }
 </style>
+
+<script>
+  import { gsap, reducedMotion } from '../../scripts/motion';
+
+  // Las polaroids se barajan: la que tocás (o a la que le pasás el mouse) sale hacia su costado,
+  // pasa adelante y vuelve a su lugar.
+  const root = document.querySelector<HTMLElement>('[data-polaroids]');
+  if (root) {
+    const cards = [...root.querySelectorAll<HTMLElement>('.polaroid')];
+    let z = cards.length;
+    let front = cards[cards.length - 1];
+    cards.forEach((c, i) => (c.style.zIndex = String(i + 1)));
+
+    let busy = false; // mientras se barajan, ignoramos el resto (si no, el mouse las hace rebotar)
+    const bringFront = (card: HTMLElement) => {
+      if (card === front || busy) return;
+      front = card;
+      z += 1;
+      if (reducedMotion) {
+        card.style.zIndex = String(z);
+        return;
+      }
+      const side = Number(card.dataset.side) || 1;
+      busy = true;
+      gsap
+        .timeline({ onComplete: () => (busy = false) })
+        .to(card, { xPercent: side * 38, rotation: side * 4, scale: 0.97, duration: 0.28, ease: 'power2.out' })
+        .set(card, { zIndex: z })
+        .to(card, { xPercent: 0, rotation: 0, scale: 1, duration: 0.55, ease: 'back.out(1.5)' });
+    };
+
+    const hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    cards.forEach((card) => {
+      card.addEventListener('click', () => bringFront(card));
+      if (hover) card.addEventListener('pointerenter', () => bringFront(card));
+    });
+  }
+</script>
