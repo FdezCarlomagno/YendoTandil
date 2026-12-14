@@ -2,7 +2,8 @@
 export const FAQ = [
   {
     q: '¿Cuánto cuesta que Yendo! arme mi viaje?',
-    a: 'Cobramos un 10% de gestión sobre el total del viaje (8% en viajes familiares). Lo ves detallado en la cotización, antes de decidir nada. Consultar no tiene costo.',
+    // Valores orientativos, no una tarifa fija: el presupuesto se ajusta a cada cliente.
+    a: 'Armamos cada presupuesto a medida. Como referencia, nuestra gestión suele ser del 10% sobre el total del viaje: 8% si es al Caribe o a playas de América, o para grupos familiares de más de 8 personas, y 15% para Europa o si contratás algo suelto, como solo el vuelo o solo el hotel. El valor de tu viaje lo ves en la cotización, antes de decidir. Consultar no tiene costo.',
   },
   {
     q: '¿Cómo se paga?',
