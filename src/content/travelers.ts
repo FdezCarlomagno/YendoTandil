@@ -25,10 +25,26 @@ export const HIGHLIGHTS = [
 ];
 
 /** Reels elegidos para la franja de Instagram. */
-export const REELS = [
+/**
+ * Reels de la franja de Instagram.
+ * `cover` y `clip` son opcionales: rutas dentro de /public (ej. '/reels/all-inclusive.jpg' y '/reels/all-inclusive.mp4').
+ * - cover: portada vertical 9:16, JPG o WebP de ~720px de alto.
+ * - clip: 4 a 6 segundos del reel, MP4 H.264 sin audio, ~720px de alto, idealmente menos de 1 MB.
+ * Sin esos archivos la card se ve de color, como hasta ahora.
+ */
+export type Reel = {
+  title: string;
+  stat: string;
+  href: string;
+  tone: 'ink' | 'sunset' | 'paper' | 'sun' | 'mate';
+  cover?: string;
+  clip?: string;
+};
+
+export const REELS: Reel[] = [
   { title: 'Lo que no te cuentan del all inclusive', stat: '1.398 me gusta', href: 'https://www.instagram.com/yendotandil/reel/DJUJxwHgn2O/', tone: 'ink' },
   { title: '12 meses, 12 destinos', stat: '22,6 mil vistas', href: 'https://www.instagram.com/yendotandil/reel/DgbIBV_v67E/', tone: 'sunset' },
   { title: 'Europa 15 días: ¿cuánto sale?', stat: '9,4 mil vistas', href: 'https://www.instagram.com/yendotandil/reel/DdKxeYcAbCh/', tone: 'paper' },
   { title: 'Imprevistos en el aeropuerto', stat: 'Contanos el tuyo', href: 'https://www.instagram.com/yendotandil/reel/DgWEkj7gs1X/', tone: 'sun' },
   { title: 'Las mejores playas del mundo', stat: 'Ranking de viajeros', href: 'https://www.instagram.com/yendotandil/p/DgTba9aI4tC/', tone: 'mate' },
-] as const;
+];
