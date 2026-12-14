@@ -39,7 +39,7 @@ export function initGlobe() {
   let api: ReturnType<typeof import('./globe-webgl').createGlobe> | null = null;
   let current = 'inicio';
   let size = 0;
-  let geom = { L: 0, T: 0, dockX: 0, dockY: 0, dockScale: 0.3, heroH: 1 };
+  let geom = { L: 0, T: 0, dockX: 0, dockY: 0, dockScale: 0.3, from: 0, span: 1 };
 
   const setX = gsap.quickSetter(stage, 'x', 'px');
   const setY = gsap.quickSetter(stage, 'y', 'px');
@@ -62,13 +62,17 @@ export function initGlobe() {
       dockScale: dockSize / size,
       dockX: vw - gutter - dockSize,
       dockY: vh - dockSize - (mobile ? 64 : 76) - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--banner-offset')) || 0),
-      heroH: hero.offsetHeight,
+      // Desktop: el globo está al lado del título y se acomoda durante los primeros 3/4 del hero.
+      // Mobile: está debajo del texto, así que primero se deja ver entero y recién empieza a achicarse
+      // cuando el scroll ya tapó el 40% de arriba del globo.
+      from: mobile ? r.top + window.scrollY + size * 0.4 : 0,
+      span: mobile ? vh * 0.5 : hero.offsetHeight * 0.75,
     };
   }
 
   let dockedP = -1;
   function position() {
-    const p = gsap.utils.clamp(0, 1, window.scrollY / (geom.heroH * 0.75));
+    const p = gsap.utils.clamp(0, 1, (window.scrollY - geom.from) / geom.span);
     const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
     const ax = geom.L;
     const ay = geom.T - window.scrollY;
