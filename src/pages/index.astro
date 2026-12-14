@@ -15,7 +15,6 @@ import About from '../components/sections/About.astro';
 import QuoteWizard from '../components/sections/QuoteWizard.astro';
 import Faq from '../components/sections/Faq.astro';
 import InstagramStrip from '../components/sections/InstagramStrip.astro';
-import ReelDialog from '../components/ReelDialog.astro';
 ---
 
 <Base jsonLd={[agencySchema(), websiteSchema(), faqSchema()]}>
@@ -35,7 +34,6 @@ import ReelDialog from '../components/ReelDialog.astro';
   </main>
   <Footer />
   <FloatingActions />
-  <ReelDialog />
   <script>
     import '../scripts/motion';
     import '../scripts/hero/index';
