@@ -29,7 +29,7 @@
 <div data-globe-stage hidden class="globe-stage pointer-events-none fixed left-0 top-0 z-[44] origin-top-left" aria-hidden="true">
   <div class="globe-ring absolute inset-0 rounded-full"></div>
   <canvas data-globe-canvas class="absolute inset-0 h-full w-full rounded-full"></canvas>
-  <p data-globe-label class="globe-label absolute left-1/2 top-full mt-3 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-paper opacity-0">
+  <p data-globe-label class="globe-label absolute right-0 top-full mt-3 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-paper opacity-0">
     Próxima parada · <span data-globe-city>Tandil</span>
   </p>
 </div>
@@ -42,7 +42,8 @@
     background: radial-gradient(circle at 35% 30%, #fffaf0 0%, #f2ead9 60%, #e6dcc6 100%);
   }
   .globe-label {
-    transform-origin: top center;
+    /* Alineado al borde derecho del globo: crece hacia la izquierda y nunca se sale de la pantalla */
+    transform-origin: top right;
   }
   /* El canvas 3D se puede girar arrastrando (el resto de la capa no captura el mouse) */
   .globe-stage :global(canvas.is-draggable) {
