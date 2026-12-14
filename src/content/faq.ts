@@ -2,9 +2,7 @@
 export const FAQ = [
   {
     q: '¿Cuánto cuesta que Yendo! arme mi viaje?',
-    // TODO-CONTENT: el agente cobra ~10% de gestión sobre el total del viaje (~8% en viajes familiares).
-    // Pendiente decidir si se publica el porcentaje acá o se explica en la cotización.
-    a: 'Escribinos sin compromiso: te contamos cómo trabajamos y qué incluye cada propuesta antes de que decidas nada.',
+    a: 'Cobramos un 10% de gestión sobre el total del viaje (8% en viajes familiares). Lo ves detallado en la cotización, antes de decidir nada. Consultar no tiene costo.',
   },
   {
     q: '¿Cómo se paga?',
