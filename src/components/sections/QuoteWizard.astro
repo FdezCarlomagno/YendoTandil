@@ -5,7 +5,7 @@ import { CALENDAR } from '../../content/calendar';
 const destinos = ['Caribe', 'Europa', 'Estados Unidos', 'Brasil', 'Argentina', 'Sudamérica', 'Asia', 'Todavía no sé'];
 const duraciones = ['Fin de semana largo', '1 semana', '2 semanas', 'Más de 2 semanas'];
 const grupos = ['Solo/a', 'En pareja', 'En familia', 'Con amigos'];
-const presupuestos = ['Hasta US$ 1.500', 'US$ 1.500 – 3.000', 'US$ 3.000 – 5.000', 'Más de US$ 5.000', 'Prefiero que me asesoren'];
+const presupuestos = ['Hasta US$ 1.500', 'US$ 1.500 a 3.000', 'US$ 3.000 a 5.000', 'Más de US$ 5.000', 'Prefiero que me asesoren'];
 const estilos = ['Playa y descanso', 'Ciudades y cultura', 'Gastronomía', 'Naturaleza y aventura', 'Parques y diversión', 'Compras'];
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 const steps = ['Destino', 'Fechas', 'Viajeros', 'Presupuesto', 'Estilo', 'Contacto'];
@@ -39,7 +39,7 @@ const steps = ['Destino', 'Fechas', 'Viajeros', 'Presupuesto', 'Estilo', 'Contac
         <span class="font-display text-sm italic text-ink-soft">TDL → <span data-step-dest>¿?</span></span>
       </div>
       <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-paper-2" aria-hidden="true">
-        <div class="h-full w-full origin-left scale-x-[0.1667] rounded-full bg-sunset transition-transform duration-500" data-progress></div>
+        <div class="h-full w-full origin-left rounded-full bg-sunset transition-transform duration-500" style={`transform: scaleX(${1 / steps.length})`} data-progress></div>
       </div>
 
       <!-- 1. Destino -->
@@ -112,6 +112,14 @@ const steps = ['Destino', 'Fechas', 'Viajeros', 'Presupuesto', 'Estilo', 'Contac
         <p class="mt-2 text-sm text-ink-soft">Elegí todas las que quieras.</p>
         <div class="chips mt-5" role="group" aria-label="Estilo de viaje">
           {estilos.map((d) => <label class="chip"><input type="checkbox" name="estilo" value={d} /><span>{d}</span></label>)}
+        </div>
+        <div class="mt-7 rounded-2xl bg-paper-2/70 p-4 sm:p-5">
+          <p id="asistencia-label" class="font-semibold">¿Sumamos asistencia al viajero?</p>
+          <p class="mt-1 text-sm text-ink-soft">La recomendamos siempre: te cubre salud, equipaje y cancelaciones, y la gestionamos junto con el resto del viaje.</p>
+          <div class="chips mt-3" role="radiogroup" aria-labelledby="asistencia-label">
+            <label class="chip"><input type="radio" name="asistencia" value="Sí" checked /><span>Sí, sumala</span></label>
+            <label class="chip"><input type="radio" name="asistencia" value="No" /><span>No por ahora</span></label>
+          </div>
         </div>
       </fieldset>
 

@@ -1,7 +1,7 @@
 /** Datos estructurados (schema.org) para Google. */
 import { SITE } from './site';
 import { FAQ } from '../content/faq';
-import { SERVICES } from '../content/services';
+import { SERVICES, TRIP_TYPES } from '../content/services';
 
 export function agencySchema() {
   return {
@@ -39,7 +39,7 @@ export function agencySchema() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Servicios de viaje a medida',
-      itemListElement: SERVICES.map((s) => ({
+      itemListElement: [...SERVICES.map((s) => ({ title: s.title, text: s.text })), ...TRIP_TYPES.map((t) => ({ title: t.title, text: t.hint }))].map((s) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: s.title, description: s.text },
       })),

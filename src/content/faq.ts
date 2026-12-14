@@ -2,7 +2,8 @@
 export const FAQ = [
   {
     q: '¿Cuánto cuesta que Yendo! arme mi viaje?',
-    // TODO-CONTENT: confirmar si hay honorarios de asesoramiento o si está incluido en las reservas.
+    // TODO-CONTENT: el agente cobra ~10% de gestión sobre el total del viaje (~8% en viajes familiares).
+    // Pendiente decidir si se publica el porcentaje acá o se explica en la cotización.
     a: 'Escribinos sin compromiso: te contamos cómo trabajamos y qué incluye cada propuesta antes de que decidas nada.',
   },
   {
@@ -13,6 +14,10 @@ export const FAQ = [
   {
     q: '¿Con cuánta anticipación conviene reservar?',
     a: 'Para Europa, Estados Unidos o el Caribe en temporada alta, entre 4 y 6 meses antes suele dar las mejores opciones. Para escapadas de feriados alcanza con 1 o 2 meses. Igual, consultanos: a veces aparecen oportunidades más cerca de la fecha.',
+  },
+  {
+    q: '¿Necesito asistencia al viajero?',
+    a: 'Te la recomendamos siempre, aunque el destino no la exija. Algunos países la piden para entrar y en otros una consulta médica o una valija perdida te pueden arruinar el viaje (y el presupuesto). La gestionamos nosotros junto con el resto de las reservas y te explicamos qué cubre cada plan: salud, equipaje, cancelación y más.',
   },
   {
     q: '¿Me ayudan con pasaporte, visas y requisitos?',

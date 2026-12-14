@@ -175,6 +175,7 @@ export function initQuote() {
       `• Viajamos: ${viajeros}${value('grupo') ? ` · ${value('grupo').toLowerCase()}` : ''}`,
       value('presupuesto') && `• Presupuesto por persona: ${value('presupuesto')}`,
       estilos && `• Nos gustaría: ${estilos.toLowerCase()}`,
+      `• Asistencia al viajero: ${value('asistencia') === 'No' ? 'no por ahora' : 'sí, sumala'}`,
       value('comentario') && `• Comentario: ${value('comentario')}`,
     ];
     return lines.filter((l, i) => typeof l === 'string' && (l !== '' || i === 1)).join('\n');
@@ -193,6 +194,7 @@ export function initQuote() {
       grupo: value('grupo') || 'sin dato',
       viajeros: Number(value('adultos')) + Number(value('menores')),
       con_email: !!value('email'),
+      asistencia: value('asistencia') !== 'No',
     };
 
     if (bot) {

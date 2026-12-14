@@ -1,9 +1,18 @@
-/** Servicios de Yendo!. Editables sin tocar componentes. */
+/** Servicios de Yendo!. Editables sin tocar componentes.
+ *  Dos grupos de 6 (regla de 7±2): lo que gestionamos y los viajes que armamos. */
+import type { IconName } from '../components/ui/Icon.astro';
+
 export interface Service {
-  code: string;
+  icon: IconName;
   title: string;
   text: string;
-  tags: string[];
+  featured?: string;
+}
+
+export interface TripType {
+  icon: IconName;
+  title: string;
+  hint: string;
 }
 
 export const PROCESS = [
@@ -30,76 +39,24 @@ export const PROCESS = [
 ];
 
 export const SERVICES: Service[] = [
+  { icon: 'plane', title: 'Vuelos', text: 'Tarifas, escalas y equipaje comparados para que pagues lo justo.' },
+  { icon: 'bed', title: 'Alojamiento', text: 'Hoteles y departamentos elegidos por ubicación, no por las fotos.' },
+  { icon: 'train', title: 'Traslados y trenes', text: 'Aeropuerto, trenes y autos coordinados con tus horarios.' },
   {
-    code: 'VLO',
-    title: 'Vuelos',
-    text: 'Comparamos tarifas, escalas y equipaje para que pagues lo justo y llegues descansado.',
-    tags: ['Nacionales', 'Internacionales', 'Multidestino'],
-  },
-  {
-    code: 'ALJ',
-    title: 'Alojamiento',
-    text: 'Hoteles y departamentos elegidos por ubicación y servicio, no solo por las fotos.',
-    tags: ['Hoteles', 'Departamentos', 'Resorts'],
-  },
-  {
-    code: 'TRS',
-    title: 'Traslados y trenes',
-    text: 'Aeropuerto, hotel, trenes entre ciudades y autos de alquiler, coordinados con tus horarios.',
-    tags: ['Transfers', 'Trenes', 'Autos'],
-  },
-  {
-    code: 'ASV',
+    icon: 'shield',
     title: 'Asistencia al viajero',
-    text: 'La cobertura que pide cada destino, con el alcance que realmente necesitás.',
-    tags: ['Médica', 'Equipaje', 'Cancelación'],
+    text: 'La gestionamos con tu viaje y la recomendamos siempre: salud, equipaje y cancelación.',
+    featured: 'Recomendada',
   },
-  {
-    code: 'EXC',
-    title: 'Excursiones y entradas',
-    text: 'Museos, parques y tours reservados con fecha y hora, para no hacer filas ni quedarte afuera.',
-    tags: ['Museos', 'Parques', 'Tours'],
-  },
-  {
-    code: 'CRB',
-    title: 'All inclusive en el Caribe',
-    text: 'Te decimos qué incluye y qué no cada resort antes de que pagues. Sin sorpresas al llegar.',
-    tags: ['Punta Cana', 'Cancún', 'Aruba'],
-  },
-  {
-    code: 'EUR',
-    title: 'Europa a medida',
-    text: 'Itinerarios por ciudades con tiempos reales: cuántas noches, cómo moverte y qué reservar antes.',
-    tags: ['Italia', 'España', 'Portugal'],
-  },
-  {
-    code: 'USA',
-    title: 'Disney y Estados Unidos',
-    text: 'Parques, Florida y Nueva York, con el orden de días que conviene y las entradas resueltas.',
-    tags: ['Orlando', 'Miami', 'Nueva York'],
-  },
-  {
-    code: 'FAM',
-    title: 'Familias y grupos',
-    text: 'Viajes con chicos, abuelos o amigos, pensados para que todos lo disfruten.',
-    tags: ['Familia', 'Amigos', 'Egresados'],
-  },
-  {
-    code: 'LDM',
-    title: 'Lunas de miel',
-    text: 'Ese viaje que se recuerda toda la vida, con los detalles cuidados de punta a punta.',
-    tags: ['Parejas', 'Aniversarios'],
-  },
-  {
-    code: 'FER',
-    title: 'Escapadas de feriados',
-    text: 'Aprovechamos los fines de semana largos con propuestas cortas y bien armadas.',
-    tags: ['Argentina', 'Brasil', 'Uruguay'],
-  },
-  {
-    code: 'DOC',
-    title: 'Documentación y requisitos',
-    text: 'Pasaporte, visas y requisitos de cada país: te decimos qué hace falta y con cuánto tiempo.',
-    tags: ['Pasaporte', 'Visas', 'Requisitos'],
-  },
+  { icon: 'ticket', title: 'Excursiones y entradas', text: 'Museos, parques y tours con fecha y hora, sin filas.' },
+  { icon: 'passport', title: 'Documentación', text: 'Pasaporte, visas y requisitos de cada país, con tiempo.' },
+];
+
+export const TRIP_TYPES: TripType[] = [
+  { icon: 'palm', title: 'All inclusive', hint: 'Caribe sin letra chica' },
+  { icon: 'landmark', title: 'Europa a medida', hint: 'Italia, España, Portugal' },
+  { icon: 'castle', title: 'Disney y EE.UU.', hint: 'Orlando, Miami, Nueva York' },
+  { icon: 'users', title: 'Familias y grupos', hint: 'Chicos, abuelos, amigos' },
+  { icon: 'heart', title: 'Lunas de miel', hint: 'Parejas y aniversarios' },
+  { icon: 'calendar', title: 'Escapadas de feriados', hint: 'Argentina, Brasil, Uruguay' },
 ];
