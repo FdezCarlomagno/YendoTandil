@@ -7,6 +7,9 @@
  *            (valores 'route' | 'globe'). Sin PostHog o sin consentimiento,
  *            se asigna 50/50 y queda fijo en la pestaña.
  *
+ * Solo aplica en desktop: en mobile (menos de 768px) siempre se muestra la ruta porque el globo
+ * rinde mal, y esas visitas llegan a PostHog con `hero_mode: 'mobile'`.
+ *
  * Para apagar el experimento, cambiar esta línea y hacer deploy.
  */
 export type HeroVariant = 'route' | 'globe';

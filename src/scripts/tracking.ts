@@ -62,7 +62,7 @@ window.addEventListener(
 );
 
 if (document.documentElement.dataset.hero && document.getElementById('inicio')) {
-  track('hero_variant_exposed', { mode: HERO_MODE });
+  track('hero_variant_exposed', { mode: document.documentElement.dataset.heroMode });
 }
 
 // ---------- PostHog ----------
@@ -82,7 +82,7 @@ async function loadPostHog() {
     session_recording: { maskAllInputs: true, maskTextSelector: '[data-private]' },
     respect_dnt: true,
   });
-  posthog.register({ hero_variant: document.documentElement.dataset.hero, hero_mode: HERO_MODE });
+  posthog.register({ hero_variant: document.documentElement.dataset.hero, hero_mode: document.documentElement.dataset.heroMode });
   setSink((event, props) => posthog.capture(event, props));
 
   window.addEventListener('yendo:consent', (e) => {

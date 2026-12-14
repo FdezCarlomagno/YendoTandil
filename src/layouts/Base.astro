@@ -69,11 +69,16 @@ const ogUrl = new URL(ogImage, SITE.url).href;
         }, 3500);
         var mode = d.getAttribute('data-hero-mode');
         var v = mode;
-        if (mode === 'ab') {
+        // ?hero=route|globe fuerza una variante (útil para QA y para compartir).
+        var q = new URLSearchParams(location.search).get('hero');
+        if (q !== 'route' && q !== 'globe') q = null;
+        if (matchMedia('(max-width: 767px)').matches) {
+          // En mobile siempre la ruta (el globo rinde mal) y la visita queda fuera del A/B.
+          v = q || 'route';
+          d.setAttribute('data-hero-mode', 'mobile');
+        } else if (mode === 'ab') {
           try {
-            // ?hero=route|globe fuerza una variante (útil para QA y para compartir).
-            var q = new URLSearchParams(location.search).get('hero');
-            var override = q === 'route' || q === 'globe' ? q : localStorage.getItem('yendo_hero_override');
+            var override = q || localStorage.getItem('yendo_hero_override');
             v = override || localStorage.getItem('yendo_hero') || sessionStorage.getItem('yendo_hero');
             if (v !== 'route' && v !== 'globe') {
               v = Math.random() < 0.5 ? 'route' : 'globe';
