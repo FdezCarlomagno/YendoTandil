@@ -131,6 +131,7 @@ export function initRoute() {
       const size = mobile ? 64 : 120;
       const left = p.x < W / 2 ? p.x + (mobile ? 6 : 18) : p.x - size - (mobile ? 6 : 18);
       el.style.cssText = `position:absolute;left:${left}px;top:${p.y - size * 0.5}px`;
+      el.style.setProperty('--chars', String(Math.max(...(stop?.city ?? '').split(' ').map((w) => w.length))));
       stampsRoot.appendChild(el);
       const id = `${section.dataset.stop}-${idx}`;
       const visible = reducedMotion || shownIds.has(id);

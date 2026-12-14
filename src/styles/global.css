@@ -283,11 +283,14 @@
   text-align: center;
   gap: 0.15rem;
   background: var(--color-paper);
+  container-type: inline-size;
 }
+/* --chars = largo de la palabra más larga (lo pone el JS). La letra se achica para que
+   palabras como FLORENCIA entren dentro del círculo punteado (~80% del diámetro a la altura del texto). */
 .stamp span {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: min(1.2rem, calc(80cqi / (var(--chars, 6) * 0.72)));
   text-transform: uppercase;
   letter-spacing: 0.05em;
   line-height: 1;
@@ -304,7 +307,7 @@
   outline-offset: -7px;
 }
 .stamp.is-sm span {
-  font-size: 0.72rem;
+  font-size: min(0.72rem, calc(80cqi / (var(--chars, 6) * 0.72)));
 }
 .stamp.is-sm small {
   font-size: 0.5rem;
